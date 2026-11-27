@@ -1,4 +1,5 @@
 const FIREBASE_URL="https://chemie-sync-b1a5f-default-rtdb.europe-west1.firebasedatabase.app";
+const BETAV="2b80083b";
 const F=[["Aluminium (III) + Sauerstoff (II)","Al2O3"],["Kohlenstoff (IV) + Sauerstoff (II)","CO2"],["Magnesium (II) + Chlor (I)","MgCl2"],["Stickstoff (III) + Wasserstoff (I)","NH3"],["Phosphor (III) + Chlor (I)","PCl3"],["Schwefel (II) + Sauerstoff (II)","SO"],["Bor (III) + Chlor (I)","BCl3"],["Aluminium (III) + Schwefel (II)","Al2S3"],["Calcium (II) + Sauerstoff (II)","CaO"],["Kohlenstoff (IV) + Chlor (I)","CCl4"],["Phosphor (III) + Sauerstoff (II)","P2O3"],["Silicium (IV) + Fluor (I)","SiF4"],["Kohlenstoff (IV) + Schwefel (II)","CS2"],["Kalium (I) + Sauerstoff (II)","K2O"],
 ["Natrium (I) + Chlor (I)","NaCl"],["Kalium (I) + Chlor (I)","KCl"],["Calcium (II) + Chlor (I)","CaCl2"],["Magnesium (II) + Sauerstoff (II)","MgO"],["Aluminium (III) + Chlor (I)","AlCl3"],["Aluminium (III) + Fluor (I)","AlF3"],["Natrium (I) + Sauerstoff (II)","Na2O"],["Lithium (I) + Sauerstoff (II)","Li2O"],["Wasserstoff (I) + Sauerstoff (II)","H2O"],["Wasserstoff (I) + Schwefel (II)","H2S"],["Wasserstoff (I) + Chlor (I)","HCl"],["Kohlenstoff (IV) + Wasserstoff (I)","CH4"],["Silicium (IV) + Sauerstoff (II)","SiO2"],["Stickstoff (III) + Chlor (I)","NCl3"],["Phosphor (III) + Wasserstoff (I)","PH3"],["Magnesium (II) + Stickstoff (III)","Mg3N2"],["Calcium (II) + Stickstoff (III)","Ca3N2"],["Aluminium (III) + Stickstoff (III)","AlN"],["Barium (II) + Chlor (I)","BaCl2"],["Calcium (II) + Schwefel (II)","CaS"],["Natrium (I) + Schwefel (II)","Na2S"],["Bor (III) + Sauerstoff (II)","B2O3"],["Silicium (IV) + Wasserstoff (I)","SiH4"],["Magnesium (II) + Fluor (I)","MgF2"],["Eisen (Nebengruppe, II) + Sauerstoff (II)","FeO"],["Kupfer (Nebengruppe, II) + Chlor (I)","CuCl2"],["Zink (Nebengruppe, II) + Schwefel (II)","ZnS"],["Eisen (III) + Sauerstoff (II)","Fe2O3"],["Lithium (I) + Stickstoff (III)","Li3N"],["Kohlenstoff (IV) + Fluor (I)","CF4"],["Silicium (IV) + Kohlenstoff (IV)","SiC"],["Phosphor (V) + Sauerstoff (II)","P2O5"]];
 const N=[["N₂O₅","Distickstoffpentaoxid"],["CO₂","Kohlenstoffdioxid"],["CO","Kohlenstoffmonooxid"],["SiC","Siliciummonocarbid"],["H₂S","Diwasserstoffmonosulfid"],["NH₃","Stickstofftrihydrid"],["PCl₅","Phosphorpentachlorid"],["H₂O₂","Diwasserstoffdioxid"],["SO₃","Schwefeltrioxid"],["CCl₄","Kohlenstofftetrachlorid"],["I₂O₅","Diiodpentaoxid"],["HBr","Wasserstoffmonobromid"],["N₂O₄","Distickstofftetraoxid"],["CS₂","Kohlenstoffdisulfid"],["P₂O₃","Diphosphortrioxid"],
@@ -54,6 +55,7 @@ readLocal();
 function writeLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 let lastSig='';const sig=()=>{const t=S.ts;S.ts=0;const j=JSON.stringify(S);S.ts=t;return j};
 lastSig=sig();
+let BETA=false;const solOn=()=>!(BETA&&S.settings&&S.settings.sol===false);
 function save(){const g=sig();if(g===lastSig)return;lastSig=g;S.ts=Date.now();writeLocal();Sync.later()}
 
 /* ================= Reiter ================= */
@@ -78,9 +80,9 @@ gapProg();
 /* Mini-Quizze */
 function renderQuiz(el){const key=el.dataset.q;const st=S.quiz[key]||{};el.innerHTML='<h4>Mini-Quiz <small>'+el.dataset.title+'</small></h4>';
  const sc=document.createElement('p');sc.className='small';
- const upd=()=>{const a=Object.keys(st).length,r=Object.keys(st).filter(k=>st[k]===Q[key][k][2]).length;sc.textContent=a?(r+' von '+a+' richtig ('+Q[key].length+' Fragen)'):(Q[key].length+' Fragen')};
+ const upd=()=>{const a=Object.keys(st).length,r=Object.keys(st).filter(k=>st[k]===Q[key][k][2]).length;sc.textContent=a?(solOn()?r+' von '+a+' richtig ('+Q[key].length+' Fragen)':a+' von '+Q[key].length+' beantwortet'):(Q[key].length+' Fragen')};
  Q[key].forEach(([q,opts,ok,why],qi)=>{const w=document.createElement('div');w.className='qq';w.innerHTML='<p>'+q+'</p>';const fb=document.createElement('div');fb.className='fb';
-  const mark=()=>{if(st[qi]==null)return;const bs=$$('.opt',w);bs[ok].classList.add('ok');if(st[qi]!==ok)bs[st[qi]].classList.add('no');fb.innerHTML=(st[qi]===ok?'✔ Richtig! ':'✘ Leider falsch. ')+why};
+  const mark=()=>{if(st[qi]==null)return;const bs=$$('.opt',w);if(!solOn()){bs[st[qi]].classList.add('pick');fb.textContent='Antwort gespeichert.';return}bs[ok].classList.add('ok');if(st[qi]!==ok)bs[st[qi]].classList.add('no');fb.innerHTML=(st[qi]===ok?'✔ Richtig! ':'✘ Leider falsch. ')+why};
   opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.type='button';b.innerHTML=o;b.onclick=()=>{if(st[qi]!=null)return;st[qi]=i;S.quiz[key]=st;if(i===ok)earn(1);save();mark();upd()};w.appendChild(b)});
   w.appendChild(fb);el.appendChild(w);mark()});
  el.appendChild(sc);upd();
@@ -139,10 +141,10 @@ $$('.quiz').forEach(renderQuiz);
  const L=[['Eis schmilzt in der Sonne','P'],['Ein Streichholz brennt','C'],['Zucker löst sich in Tee','P'],['Ein Fahrrad rostet','C'],['Wasser verdampft','P'],['Ein Kuchen wird gebacken','C'],['Glas zerbricht','P'],['Magnesium verbrennt zu weißem Pulver','C'],['Butter wird in der Pfanne flüssig','P'],['Milch wird sauer','C']];
  const st=()=>S.quiz.sort||(S.quiz.sort={});
  function render(){const a=st();const done=Object.keys(a).length,ok=Object.keys(a).filter(k=>a[k]===L[k][1]).length;
-  el.innerHTML='<h4>Physik oder Chemie? <small>Entscheide bei jedem Vorgang: nur Zustand geändert (Physik) oder neuer Stoff (Chemie)?</small></h4>'+L.map(([t,s],i)=>{const v=a[i];return '<div class="sortrow"><span class="grow">'+t+(v?(' <b style="color:'+(v===s?'var(--green)':'var(--red)')+'">'+(v===s?'✔':'✘ → '+(s==='P'?'Physik':'Chemie'))+'</b>'):'')+'</span><span class="row" style="margin:0"><button class="btn'+(v==='P'?' dark':'')+'" type="button" data-i="'+i+'" data-v="P">Physik</button><button class="btn'+(v==='C'?' dark':'')+'" type="button" data-i="'+i+'" data-v="C">Chemie</button></span></div>'}).join('')+'<p class="small">'+(done?ok+' von '+done+' richtig':'')+'</p><div class="row"><button class="btn" type="button" id="sr">Nochmal von vorn</button></div>';
+  el.innerHTML='<h4>Physik oder Chemie? <small>Entscheide bei jedem Vorgang: nur Zustand geändert (Physik) oder neuer Stoff (Chemie)?</small></h4>'+L.map(([t,s],i)=>{const v=a[i];return '<div class="sortrow"><span class="grow">'+t+(v&&solOn()?(' <b style="color:'+(v===s?'var(--green)':'var(--red)')+'">'+(v===s?'✔':'✘ → '+(s==='P'?'Physik':'Chemie'))+'</b>'):'')+'</span><span class="row" style="margin:0"><button class="btn'+(v==='P'?' dark':'')+'" type="button" data-i="'+i+'" data-v="P">Physik</button><button class="btn'+(v==='C'?' dark':'')+'" type="button" data-i="'+i+'" data-v="C">Chemie</button></span></div>'}).join('')+'<p class="small">'+(done?(solOn()?ok+' von '+done+' richtig':done+' beantwortet'):'')+'</p><div class="row"><button class="btn" type="button" id="sr">Nochmal von vorn</button></div>';
   $$('[data-v]',el).forEach(b=>b.onclick=()=>{const a2=st();if(a2[b.dataset.i])return;a2[b.dataset.i]=b.dataset.v;save();render()});
   $('#sr',el).onclick=()=>{S.quiz.sort={};save();render()}}
- render()})();
+ render();el._r=render})();
 
 /* ---------- Nachweis-Labor ---------- */
 (function(){const el=$('[data-w=nachweis]');if(!el)return;
@@ -234,7 +236,7 @@ $$('.quiz').forEach(renderQuiz);
   const c=C[deck[0]];setTimeout(()=>{qEl.innerHTML=c[0];aEl.innerHTML=c[1]},f?250:0);stat.textContent=missMode?'Fehler-Modus · noch '+deck.length+' Karten':'Noch '+deck.length+' Karten · gekonnt: '+S.cards.done.length+' von '+C.length}
  fc.addEventListener('click',()=>fc.classList.toggle('flip'));
  fc.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();fc.classList.toggle('flip')}});
- $('#yes').onclick=()=>{if(!deck.length)return;const i=deck.shift();if(!S.cards.done.includes(i)){S.cards.done.push(i);earn(1)}S.cards.miss=S.cards.miss.filter(x=>x!==i);if(missMode){const q=S.cards.queue;if(Array.isArray(q))S.cards.queue=q.filter(x=>x!==i)}store();show()};
+ $('#yes').onclick=()=>{if(!deck.length)return;const i=deck.shift();if(!S.cards.done.includes(i))S.cards.done.push(i);S.cards.miss=S.cards.miss.filter(x=>x!==i);if(missMode){const q=S.cards.queue;if(Array.isArray(q))S.cards.queue=q.filter(x=>x!==i)}store();show()};
  $('#no').onclick=()=>{if(!deck.length)return;const i=deck[0];if(!S.cards.miss.includes(i))S.cards.miss.push(i);deck.push(deck.shift());store();show()};
  $('#mix').onclick=()=>{for(let i=deck.length-1;i>0;i--){const j=rnd(i+1);[deck[i],deck[j]]=[deck[j],deck[i]]}store();show()};
  $('#reset').onclick=()=>{missMode=false;S.cards.done=[];deck=C.map((c,i)=>i);store();show()};
@@ -303,7 +305,7 @@ const GAME={UNLOCK:40,SEC:12,MAXB:600,START:180};
 function gameInit(){if(S.game&&typeof S.game==='object')return;
  const q=Object.keys(S.quiz||{}).reduce((a,k)=>a+(Q[k]?Object.keys(S.quiz[k]).filter(i=>S.quiz[k][i]===Q[k][i][2]).length:0),0);
  const t=Object.values((S.tr&&S.tr.stats)||{}).reduce((a,s)=>a+(s.ok||0),0);
- const lp=q+t+((S.cards&&S.cards.done)||[]).length;S.game={lp,bank:0,unlocked:false,best:0,games:0};
+ const lp=q+t;S.game={lp,bank:0,unlocked:false,best:0,games:0};
  if(lp>=GAME.UNLOCK){S.game.unlocked=true;S.game.bank=GAME.START}}
 gameInit();
 function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.classList.add('on'),30);setTimeout(()=>{t.classList.remove('on');setTimeout(()=>t.remove(),400)},2600)}
@@ -323,7 +325,7 @@ function earn(n){const g=S.game;g.lp+=n;if(!g.unlocked&&g.lp>=GAME.UNLOCK){g.unl
  window.gameRefresh=()=>{if(!run)lobby()};
  function lobby(){const g=S.game;
   if(!g.unlocked){const p=Math.min(100,100*g.lp/GAME.UNLOCK);
-   sec.innerHTML='<h2 class="plain">Spiel: Molekül-Fänger</h2><div class="panel"><h4>Noch gesperrt <small>Erst lernen, dann spielen.</small></h4><p>Sammle <b>'+GAME.UNLOCK+' Lernpunkte</b>, um das Spiel freizuschalten. Du hast <b>'+g.lp+'</b>.</p><div class="prog" style="height:16px"><i style="width:'+p+'%"></i></div><ul><li>Richtige Antwort im Trainer (erster Versuch): <b>+1</b></li><li>Karteikarte neu „Kann ich“: <b>+1</b></li><li>Richtige Antwort im Mini-Quiz: <b>+1</b></li><li>Fehler erfolgreich wiederholt: <b>+2</b></li></ul><div class="row"><button class="btn green" type="button" data-go="trainer">Zum Trainer</button><button class="btn" type="button" data-go="cards">Zu den Karteikarten</button></div></div>';
+   sec.innerHTML='<h2 class="plain">Spiel: Molekül-Fänger</h2><div class="panel"><h4>Noch gesperrt <small>Erst lernen, dann spielen.</small></h4><p>Sammle <b>'+GAME.UNLOCK+' Lernpunkte</b>, um das Spiel freizuschalten. Du hast <b>'+g.lp+'</b>.</p><div class="prog" style="height:16px"><i style="width:'+p+'%"></i></div><ul><li>Richtige Antwort im Trainer (erster Versuch): <b>+1</b></li><li>Richtige Antwort im Mini-Quiz: <b>+1</b></li><li>Fehler erfolgreich wiederholt: <b>+2</b></li></ul><div class="row"><button class="btn green" type="button" data-go="trainer">Zum Trainer</button><button class="btn" type="button" data-go="sum">Zu den Mini-Quizzen</button></div></div>';
   }else{
    sec.innerHTML='<h2 class="plain">Spiel: Molekül-Fänger</h2><div class="panel"><h4>Bau Moleküle aus fallenden Atomen</h4><div class="gstats"><div><span>Spielzeit</span><b>'+fmt(g.bank)+'</b></div><div><span>Highscore</span><b>'+g.best+'</b></div><div><span>Lernpunkte</span><b>'+g.lp+'</b></div></div><ul><li>Fang mit dem Kolben genau die Atome, die das gesuchte Molekül braucht.</li><li>Falsches oder überzähliges Atom: <b>ein Herz weg</b>. Du hast 3 Herzen.</li><li>Edelgase (lila) reagieren nicht – fangen gibt +5.</li><li>★ Katalysator: alles wird kurz langsamer.</li><li>Steuern: Finger/Maus bewegen oder Pfeiltasten.</li></ul><p class="small">Neue Spielzeit: +'+GAME.SEC+' s pro Lernpunkt, höchstens '+GAME.MAXB/60+' Minuten angespart. Die Zeit läuft nur während des Spielens.</p><div class="row"><button class="btn green" type="button" id="gstart"'+(g.bank<5?' disabled':'')+'>'+(g.bank<5?'Keine Spielzeit – erst lernen':'Spielen')+'</button>'+(g.bank<5?'<button class="btn" type="button" data-go="trainer">Zum Trainer</button>':'')+'</div></div>'}
   $$('[data-go]',sec).forEach(b=>b.onclick=()=>showTab(b.dataset.go));const st=$('#gstart',sec);if(st)st.onclick=start}
@@ -511,7 +513,7 @@ if(FB){if(Sync.code){Sync.pull(true);Sync.listen()}document.addEventListener('vi
 (function(){$$('[data-ep]').forEach(box=>{const src=box.dataset.ep;fetch(src,{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok){box.innerHTML='<audio controls preload="metadata" style="width:100%"><source src="'+src+'" type="audio/mp4">Dein Browser kann die Datei nicht abspielen – <a href="'+src+'">herunterladen</a>.</audio>'}}).catch(()=>{})})})();
 
 /* Probetest: Lösung + Punkte-Auswertung (gespeichert und synchronisiert) */
-(function(){const T=$('#test');if(!T)return;const box=$('#tscore');
+function initTest(){const T=$('#test');if(!T||T.dataset.init)return;T.dataset.init=1;(function(){const box=$('#tscore');
  const A=$$('.aufg',T).map(a=>{const h=a.querySelector('h4');const m=(h.textContent.match(/\/\s*(\d+)\s*P/)||[])[1];return{t:h.firstChild.textContent.trim(),max:+m||0}});
  const MAX=A.reduce((x,a)=>x+a.max,0);const note=p=>p>=46?1:p>=38?2:p>=30?3:p>=22?4:p>=11?5:6;
  function render(){const c=S.test.cur||{};const sum=A.reduce((x,a,i)=>x+(+c[i]||0),0);
@@ -524,4 +526,36 @@ if(FB){if(Sync.code){Sync.pull(true);Sync.listen()}document.addEventListener('vi
  render()})();
 /* Probetest-Lösung */
 const SL=$('#showl');if(SL)SL.onclick=()=>{const l=$('#loes'),s=l.style.display!=='block';l.style.display=s?'block':'none';SL.textContent=s?'Lösung verstecken':'Lösung anzeigen'};
+if(!solOn()){const l=$('#loes'),sl=$('#showl');if(l)l.style.display='none';if(sl)sl.parentElement.style.display='none';const hint=document.createElement('p');hint.className='box';hint.textContent='Lösungen sind in den Einstellungen ausgeschaltet.';if(sl)sl.parentElement.after(hint)}}
+initTest();
+/* ================= Tester-Zugang (nur für freigeschaltete Sync-Codes, verschlüsselt) ================= */
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function betaUnlock(code){if(!code||!window.crypto||!crypto.subtle||typeof BETAV!=='string'||!BETAV)return null;let B;
+ try{const r=await fetch('beta.json?v='+BETAV,{cache:'no-cache'});if(!r.ok)return null;B=await r.json()}catch(e){return null}
+ try{const enc=new TextEncoder(),base=await crypto.subtle.importKey('raw',enc.encode(code),'PBKDF2',false,['deriveKey']);
+  for(const k of B.keys){try{const wk=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(k.salt),iterations:B.it,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+   const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(k.iv)},wk,b64(k.wk));const ck=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(B.iv)},ck,b64(B.ct));return JSON.parse(new TextDecoder().decode(pt))}catch(e){}}}catch(e){}
+ return null}
+function betaSet(k,v){S.settings=Object.assign({test:true,sol:true},S.settings||{});S.settings[k]=v;save();
+ const go=()=>location.reload();if(Sync.code&&FB){clearTimeout(Sync.timer);Sync.push().then(go,go)}else go()}
+function injectTest(p){if($('#test')||!p.html)return;
+ const nb=document.createElement('button');nb.type='button';nb.dataset.t='test';nb.textContent='Probetest';const after=$('nav button[data-t=game]');after.after(nb);nb.addEventListener('click',()=>showTab('test'));
+ const wrap=document.createElement('div');wrap.innerHTML=p.html;const sec=wrap.firstElementChild;$('#pod').before(sec);
+ if(p.pdf){const r=document.createElement('div');r.className='row';const a=document.createElement('a');a.className='btn';a.textContent='Probetest als PDF (mit Lösung)';a.download='Chemie8B_Probetest_45min_mit_Loesung.pdf';
+  a.href=URL.createObjectURL(new Blob([b64(p.pdf)],{type:'application/pdf'}));r.appendChild(a);if(solOn())sec.querySelector('.lead').after(r)}
+ initTest();if(location.hash==='#test')showTab('test')}
+function betaPanel(){const el=$('#sync');if(!el||!BETA)return;const st=Object.assign({test:true,sol:true},S.settings||{});
+ const sw=(id,on,t)=>'<button class="switch" type="button" id="'+id+'" aria-pressed="'+on+'"><span class="knob"></span><span>'+t+': '+(on?'an':'aus')+'</span></button>';
+ const d=document.createElement('div');d.className='panel lab';d.innerHTML='<h4>Tester-Einstellungen <small>Nur sichtbar mit deinem freigeschalteten Code. Gilt für alle Geräte mit diesem Code.</small></h4><div class="row">'+sw('bt',st.test!==false,'Probetest anzeigen')+'</div><div class="row">'+sw('bs',st.sol!==false,'Lösungen anzeigen')+'</div><p class="small">„Lösungen aus“: Mini-Quiz und Physik-oder-Chemie zeigen kein Richtig/Falsch mehr, im Probetest verschwindet die Lösung.</p><h4 style="margin-top:12px">Lernpunkte zum Testen</h4><p>Du hast <b>'+S.game.lp+'</b> Lernpunkte · Spielzeit '+Math.floor(S.game.bank/60)+':'+String(S.game.bank%60).padStart(2,'0')+'</p><div class="row"><button class="btn" type="button" data-lp="10">+10 Lernpunkte</button><button class="btn" type="button" data-lp="40">+40 Lernpunkte</button></div>';
+ el.appendChild(d);
+ $('#bt',d).onclick=()=>betaSet('test',!(st.test!==false));$('#bs',d).onclick=()=>betaSet('sol',!(st.sol!==false));
+ $$('[data-lp]',d).forEach(b=>b.onclick=()=>{earn(+b.dataset.lp);save();ui.render()})}
+(async function(){if(!Sync.code)return;const p=await betaUnlock(Sync.code);if(!p)return;BETA=true;
+ if(!S.settings)S.settings={test:true,sol:true};
+ const orig=ui.render.bind(ui);ui.render=function(){orig();betaPanel()};ui.render();
+ if(S.settings.test!==false)injectTest(p);else{const t=$('#test'),nb=$('nav button[data-t=test]');if(t)t.remove();if(nb)nb.remove();if(location.hash==='#test')showTab('sum')}
+ if(!solOn()&&$('#test')){const l=$('#loes'),sl=$('#showl');if(l)l.style.display='none';if(sl&&sl.parentElement.style.display!=='none'){sl.parentElement.style.display='none';const h=document.createElement('p');h.className='box';h.textContent='Lösungen sind in den Einstellungen ausgeschaltet.';sl.parentElement.after(h)}$$('#test a[href*="Probetest"]').forEach(a=>a.style.display='none')}
+ if(!solOn()){$$('.quiz').forEach(renderQuiz);const so=$('[data-w=sort]');if(so&&so._r)so._r()}})();
+
 })();
