@@ -269,3 +269,7 @@ img.mm{display:block;max-width:100%;height:auto}
 #mmsvg text{-webkit-user-select:none;user-select:none}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14.5px;box-shadow:3px 3px 0 var(--green);transition:all .3s;z-index:50;max-width:calc(100% - 28px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.mmwrap{cursor:grab}
+.mmwrap.dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
+.mmwrap.dragging *{cursor:grabbing}
+details.fold>.panel>p:first-child{margin-top:0}
