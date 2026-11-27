@@ -46,9 +46,9 @@ const rnd=n=>Math.floor(Math.random()*n);
 
 /* ================= Speicherstand (lokal) ================= */
 const KEY='chem8b-v1', SKEY='chem8b-sync';
-const blank=()=>({ts:0,ix:false,gaps:[],quiz:{},cards:{done:[],queue:null},tr:{stats:{},mist:[]}});
+const blank=()=>({ts:0,ix:false,gaps:[],quiz:{},cards:{done:[],queue:null,miss:[]},tr:{stats:{},mist:[]},test:{cur:{},runs:[]}});
 let S=blank();
-function readLocal(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&typeof r==='object'){const b=blank();S=Object.assign(b,r);S.cards=Object.assign(b.cards,r.cards||{});S.tr=Object.assign(blank().tr,r.tr||{})}}catch(e){}}
+function readLocal(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&typeof r==='object'){const b=blank();S=Object.assign(b,r);S.cards=Object.assign(b.cards,r.cards||{});S.tr=Object.assign(blank().tr,r.tr||{});S.test=Object.assign(blank().test,r.test||{});if(!Array.isArray(S.cards.miss))S.cards.miss=[]}}catch(e){}}
 readLocal();
 function writeLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function save(){S.ts=Date.now();writeLocal();Sync.later()}
@@ -131,20 +131,27 @@ $$('.quiz').forEach(renderQuiz);
  $$('[data-k]',el).forEach(b=>b.onclick=()=>{const k=b.dataset.k;v[k]=Math.min(lim[k][1],Math.max(lim[k][0],v[k]+ +b.dataset.d));upd()});upd()})();
 
 /* ================= Karteikarten ================= */
-(function(){const fc=$('#fc');if(!fc)return;const qEl=$('#cardQ'),aEl=$('#cardA'),stat=$('#stat');
- let deck=Array.isArray(S.cards.queue)?S.cards.queue.filter(i=>i>=0&&i<C.length):null;
- if(!deck||(!deck.length&&S.cards.done.length<C.length))deck=C.map((c,i)=>i).filter(i=>!S.cards.done.includes(i));
- const store=()=>{S.cards.queue=deck.slice();save()};
+(function(){const fc=$('#fc');if(!fc)return;const qEl=$('#cardQ'),aEl=$('#cardA'),stat=$('#stat'),bar=$('#cmode'),box=$('#cmiss');
+ let missMode=false;
+ const full=()=>{let d=Array.isArray(S.cards.queue)?S.cards.queue.filter(i=>i>=0&&i<C.length):null;if(!d||(!d.length&&S.cards.done.length<C.length))d=C.map((c,i)=>i).filter(i=>!S.cards.done.includes(i));return d};
+ let deck=full();
+ const store=()=>{if(!missMode)S.cards.queue=deck.slice();save();info()};
+ function info(){const n=S.cards.miss.length;$('#cmv').textContent='Fehler ansehen ('+n+')';$('#cmv').disabled=!n;$('#cmp').disabled=!n&&!missMode;$('#cmp').textContent=missMode?'Alle Karten üben':'Nur Fehler üben ('+n+')';
+  bar.style.display=missMode?'block':'none';if(box.dataset.open)list()}
+ function list(){const m=S.cards.miss;box.innerHTML=m.length?'<h4>Deine Fehler-Karten <small>Karten, bei denen du „Nochmal“ gedrückt hast. Mit „Kann ich“ verschwinden sie wieder.</small></h4><ul class="mlist">'+m.map(i=>'<li><div class="grow"><div><b>'+C[i][0]+'</b></div><div class="small" style="color:var(--ink)">'+C[i][1]+'</div></div><button class="btn" type="button" data-r="'+i+'">Entfernen</button></li>').join('')+'</ul>':'<p>Keine Fehler-Karten – stark!</p>';
+  $$('[data-r]',box).forEach(b=>b.onclick=()=>{S.cards.miss=S.cards.miss.filter(x=>x!==+b.dataset.r);if(missMode)deck=deck.filter(x=>x!==+b.dataset.r);save();info();if(missMode)show()})}
  function show(){const f=fc.classList.contains('flip');fc.classList.remove('flip');
-  if(!deck.length){qEl.innerHTML='Fertig! Alle '+C.length+' Karten gekonnt.';aEl.innerHTML='Starte neu, um nochmal zu üben.';stat.textContent='';return}
-  const c=C[deck[0]];setTimeout(()=>{qEl.innerHTML=c[0];aEl.innerHTML=c[1]},f?250:0);stat.textContent='Noch '+deck.length+' Karten · gekonnt: '+S.cards.done.length+' von '+C.length}
+  if(!deck.length){qEl.innerHTML=missMode?'Alle Fehler-Karten geschafft!':'Fertig! Alle '+C.length+' Karten gekonnt.';aEl.innerHTML=missMode?'Zurück zu allen Karten über den Knopf unten.':'Starte neu, um nochmal zu üben.';stat.textContent='';return}
+  const c=C[deck[0]];setTimeout(()=>{qEl.innerHTML=c[0];aEl.innerHTML=c[1]},f?250:0);stat.textContent=missMode?'Fehler-Modus · noch '+deck.length+' Karten':'Noch '+deck.length+' Karten · gekonnt: '+S.cards.done.length+' von '+C.length}
  fc.addEventListener('click',()=>fc.classList.toggle('flip'));
  fc.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();fc.classList.toggle('flip')}});
- $('#yes').onclick=()=>{if(!deck.length)return;const i=deck.shift();if(!S.cards.done.includes(i))S.cards.done.push(i);store();show()};
- $('#no').onclick=()=>{if(!deck.length)return;deck.push(deck.shift());store();show()};
+ $('#yes').onclick=()=>{if(!deck.length)return;const i=deck.shift();if(!S.cards.done.includes(i))S.cards.done.push(i);S.cards.miss=S.cards.miss.filter(x=>x!==i);if(missMode){const q=S.cards.queue;if(Array.isArray(q))S.cards.queue=q.filter(x=>x!==i)}store();show()};
+ $('#no').onclick=()=>{if(!deck.length)return;const i=deck[0];if(!S.cards.miss.includes(i))S.cards.miss.push(i);deck.push(deck.shift());store();show()};
  $('#mix').onclick=()=>{for(let i=deck.length-1;i>0;i--){const j=rnd(i+1);[deck[i],deck[j]]=[deck[j],deck[i]]}store();show()};
- $('#reset').onclick=()=>{S.cards.done=[];deck=C.map((c,i)=>i);store();show()};
- show()})();
+ $('#reset').onclick=()=>{missMode=false;S.cards.done=[];deck=C.map((c,i)=>i);store();show()};
+ $('#cmv').onclick=()=>{if(box.dataset.open){delete box.dataset.open;box.innerHTML='';box.style.display='none'}else{box.dataset.open=1;box.style.display='block';list()}};
+ $('#cmp').onclick=()=>{missMode=!missMode;deck=missMode?S.cards.miss.slice():full();info();show();window.scrollTo({top:fc.getBoundingClientRect().top+scrollY-90})};
+ info();show()})();
 
 /* ================= Trainer ================= */
 const RM={1:'I',2:'II',3:'III',4:'IV',5:'V',6:'VI',7:'VII',8:'VIII'},BI={1:1,2:2,3:3,4:4,5:3,6:2,7:1,8:0};
@@ -223,7 +230,7 @@ Sync.load();
 
 const ui={status(t,bad){const el=$('#syst');if(el){el.textContent=t;el.style.color=bad?'var(--red)':'var(--green)'}},
  render(){const el=$('#sync');if(!el)return;
-  el.innerHTML='<h2 class="plain">Speicherstand</h2><p>Dein Fortschritt wird <b>automatisch auf diesem Gerät</b> gespeichert: Karteikarten, Trainer-Ergebnisse, Fehler, Mini-Quizze und Lückentext.</p>'+
+  el.innerHTML='<h2 class="plain">Speicherstand</h2><p>Dein Fortschritt wird <b>automatisch auf diesem Gerät</b> gespeichert: Karteikarten mit Fehlern, Trainer-Ergebnisse und Fehler, Mini-Quizze, Lückentext'+($('#test')?' und deine Probetest-Punkte':'')+'.</p>'+
   '<div class="panel lab"><h4>Über mehrere Geräte synchronisieren</h4>'+(Sync.code?
    '<p>Dieses Gerät ist verbunden. Gib den Code auf deinem anderen Gerät ein:</p><div class="code" id="cd">'+Sync.pretty(Sync.code)+'</div><div class="row"><button class="btn" type="button" id="cp">Code kopieren</button><button class="btn green" type="button" id="sn">Jetzt synchronisieren</button><button class="btn" type="button" id="dc">Gerät trennen</button></div><p class="status" id="syst">'+(Sync.last?'Zuletzt synchronisiert: '+new Date(Sync.last).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'')+'</p>':
    '<p>Erstelle einen Code auf diesem Gerät – oder gib den Code ein, den du auf einem anderen Gerät bekommen hast.</p><div class="row"><button class="btn green" type="button" id="mk">Sync-Code erstellen</button></div><div class="row"><input class="inp" id="ci" placeholder="Code eingeben, z. B. NABC-DEFG-HIJK" autocapitalize="characters" autocomplete="off" spellcheck="false" style="flex:1 1 220px"><button class="btn dark" type="button" id="cn">Verbinden</button></div><p class="status" id="syst"></p>')+
@@ -247,6 +254,18 @@ const ui={status(t,bad){const el=$('#syst');if(el){el.textContent=t;el.style.col
 ui.render();
 if(Sync.code){Sync.pull(true);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')Sync.pull(true)})}
 
+/* Probetest: Lösung + Punkte-Auswertung (gespeichert und synchronisiert) */
+(function(){const T=$('#test');if(!T)return;const box=$('#tscore');
+ const A=$$('.aufg',T).map(a=>{const h=a.querySelector('h4');const m=(h.textContent.match(/\/\s*(\d+)\s*P/)||[])[1];return{t:h.firstChild.textContent.trim(),max:+m||0}});
+ const MAX=A.reduce((x,a)=>x+a.max,0);const note=p=>p>=46?1:p>=38?2:p>=30?3:p>=22?4:p>=11?5:6;
+ function render(){const c=S.test.cur||{};const sum=A.reduce((x,a,i)=>x+(+c[i]||0),0);
+  box.innerHTML='<h4>Deine Punkte eintragen <small>Nach dem Korrigieren mit der Lösung: Punkte pro Aufgabe eintragen. Wird gespeichert und synchronisiert.</small></h4><div class="tw"><table><tr><th>Aufgabe</th><th>Punkte</th></tr>'+A.map((a,i)=>'<tr><td>'+a.t+'</td><td><input class="inp" style="width:72px;margin-right:6px" type="number" inputmode="decimal" min="0" max="'+a.max+'" step="0.5" data-i="'+i+'" value="'+(c[i]??'')+'"> / '+a.max+'</td></tr>').join('')+'</table></div>'+
+  '<p class="big" style="font-size:24px">'+sum+' / '+MAX+' Punkte · Note '+note(sum)+'</p><p class="small">Notenschlüssel ist eine Orientierung (1 ab 46, 2 ab 38, 3 ab 30, 4 ab 22, 5 ab 11).</p><div class="row"><button class="btn green" type="button" id="tsave">Versuch speichern</button><button class="btn" type="button" id="tclr">Eingaben leeren</button></div>'+
+  (S.test.runs.length?'<h4 style="margin-top:14px">Bisherige Versuche</h4><ul class="mlist">'+S.test.runs.slice().reverse().map(r=>'<li><span class="grow">'+new Date(r.t).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})+' · '+r.p+' / '+MAX+' Punkte</span><b>Note '+r.n+'</b></li>').join('')+'</ul>':'');
+  $$('input[data-i]',box).forEach(inp=>inp.oninput=()=>{let v=inp.value===''?'':Math.max(0,Math.min(A[+inp.dataset.i].max,+inp.value));S.test.cur=Object.assign({},S.test.cur,{[inp.dataset.i]:v});save();const s2=A.reduce((x,a,i)=>x+(+S.test.cur[i]||0),0);box.querySelector('.big').textContent=s2+' / '+MAX+' Punkte · Note '+note(s2)});
+  $('#tsave').onclick=()=>{const p=A.reduce((x,a,i)=>x+(+(S.test.cur||{})[i]||0),0);S.test.runs.push({t:Date.now(),p,n:note(p)});S.test.cur={};save();render()};
+  $('#tclr').onclick=()=>{S.test.cur={};save();render()}}
+ render()})();
 /* Probetest-Lösung */
 const SL=$('#showl');if(SL)SL.onclick=()=>{const l=$('#loes'),s=l.style.display!=='block';l.style.display=s?'block':'none';SL.textContent=s?'Lösung verstecken':'Lösung anzeigen'};
 })();

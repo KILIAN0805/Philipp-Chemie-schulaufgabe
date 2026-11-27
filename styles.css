@@ -193,3 +193,4 @@ img.mm{max-width:100%;border:1.5px solid var(--ink);border-radius:12px}
   body{max-width:780px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#tscore td:last-child{white-space:nowrap}
