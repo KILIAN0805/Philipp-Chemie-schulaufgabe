@@ -1,3 +1,4 @@
+const FIREBASE_URL="";
 const F=[["Aluminium (III) + Sauerstoff (II)","Al2O3"],["Kohlenstoff (IV) + Sauerstoff (II)","CO2"],["Magnesium (II) + Chlor (I)","MgCl2"],["Stickstoff (III) + Wasserstoff (I)","NH3"],["Phosphor (III) + Chlor (I)","PCl3"],["Schwefel (II) + Sauerstoff (II)","SO"],["Bor (III) + Chlor (I)","BCl3"],["Aluminium (III) + Schwefel (II)","Al2S3"],["Calcium (II) + Sauerstoff (II)","CaO"],["Kohlenstoff (IV) + Chlor (I)","CCl4"],["Phosphor (III) + Sauerstoff (II)","P2O3"],["Silicium (IV) + Fluor (I)","SiF4"],["Kohlenstoff (IV) + Schwefel (II)","CS2"],["Kalium (I) + Sauerstoff (II)","K2O"],
 ["Natrium (I) + Chlor (I)","NaCl"],["Kalium (I) + Chlor (I)","KCl"],["Calcium (II) + Chlor (I)","CaCl2"],["Magnesium (II) + Sauerstoff (II)","MgO"],["Aluminium (III) + Chlor (I)","AlCl3"],["Aluminium (III) + Fluor (I)","AlF3"],["Natrium (I) + Sauerstoff (II)","Na2O"],["Lithium (I) + Sauerstoff (II)","Li2O"],["Wasserstoff (I) + Sauerstoff (II)","H2O"],["Wasserstoff (I) + Schwefel (II)","H2S"],["Wasserstoff (I) + Chlor (I)","HCl"],["Kohlenstoff (IV) + Wasserstoff (I)","CH4"],["Silicium (IV) + Sauerstoff (II)","SiO2"],["Stickstoff (III) + Chlor (I)","NCl3"],["Phosphor (III) + Wasserstoff (I)","PH3"],["Magnesium (II) + Stickstoff (III)","Mg3N2"],["Calcium (II) + Stickstoff (III)","Ca3N2"],["Aluminium (III) + Stickstoff (III)","AlN"],["Barium (II) + Chlor (I)","BaCl2"],["Calcium (II) + Schwefel (II)","CaS"],["Natrium (I) + Schwefel (II)","Na2S"],["Bor (III) + Sauerstoff (II)","B2O3"],["Silicium (IV) + Wasserstoff (I)","SiH4"],["Magnesium (II) + Fluor (I)","MgF2"],["Eisen (Nebengruppe, II) + Sauerstoff (II)","FeO"],["Kupfer (Nebengruppe, II) + Chlor (I)","CuCl2"],["Zink (Nebengruppe, II) + Schwefel (II)","ZnS"],["Eisen (III) + Sauerstoff (II)","Fe2O3"],["Lithium (I) + Stickstoff (III)","Li3N"],["Kohlenstoff (IV) + Fluor (I)","CF4"],["Silicium (IV) + Kohlenstoff (IV)","SiC"],["Phosphor (V) + Sauerstoff (II)","P2O5"]];
 const N=[["N₂O₅","Distickstoffpentaoxid"],["CO₂","Kohlenstoffdioxid"],["CO","Kohlenstoffmonooxid"],["SiC","Siliciummonocarbid"],["H₂S","Diwasserstoffmonosulfid"],["NH₃","Stickstofftrihydrid"],["PCl₅","Phosphorpentachlorid"],["H₂O₂","Diwasserstoffdioxid"],["SO₃","Schwefeltrioxid"],["CCl₄","Kohlenstofftetrachlorid"],["I₂O₅","Diiodpentaoxid"],["HBr","Wasserstoffmonobromid"],["N₂O₄","Distickstofftetraoxid"],["CS₂","Kohlenstoffdisulfid"],["P₂O₃","Diphosphortrioxid"],
@@ -46,9 +47,9 @@ const rnd=n=>Math.floor(Math.random()*n);
 
 /* ================= Speicherstand (lokal) ================= */
 const KEY='chem8b-v1', SKEY='chem8b-sync';
-const blank=()=>({ts:0,ix:false,gaps:[],quiz:{},cards:{done:[],queue:null,miss:[]},tr:{stats:{},mist:[]},test:{cur:{},runs:[]}});
+const blank=()=>({ts:0,ix:false,gaps:[],quiz:{},cards:{done:[],queue:null,miss:[]},tr:{stats:{},mist:[]},test:{cur:{},runs:[]},fold:{}});
 let S=blank();
-function readLocal(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&typeof r==='object'){const b=blank();S=Object.assign(b,r);S.cards=Object.assign(b.cards,r.cards||{});S.tr=Object.assign(blank().tr,r.tr||{});S.test=Object.assign(blank().test,r.test||{});if(!Array.isArray(S.cards.miss))S.cards.miss=[]}}catch(e){}}
+function readLocal(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&typeof r==='object'){const b=blank();S=Object.assign(b,r);S.cards=Object.assign(b.cards,r.cards||{});S.tr=Object.assign(blank().tr,r.tr||{});S.test=Object.assign(blank().test,r.test||{});if(!Array.isArray(S.cards.miss))S.cards.miss=[];if(!S.fold||typeof S.fold!=='object')S.fold={}}}catch(e){}}
 readLocal();
 function writeLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function save(){S.ts=Date.now();writeLocal();Sync.later()}
@@ -294,51 +295,61 @@ function trList(){const l=S.tr.mist;
  const c=$('#mclr');c.onclick=()=>{if(c.dataset.sure){S.tr.mist=[];save();trList()}else{c.dataset.sure=1;c.textContent='Wirklich alle löschen?';c.classList.add('red')}}}
 if(TR)trHome();
 
-/* ================= Sync über Geräte ================= */
-const API='https://jsonblob.com/api/jsonBlob';
+/* ================= Sync über Geräte (Firebase Realtime Database) ================= */
+const FB=(typeof FIREBASE_URL==='string'?FIREBASE_URL:'').replace(/\/+$/,'');
+const ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const Sync={code:null,timer:null,busy:false,last:0,
- load(){try{const r=JSON.parse(localStorage.getItem(SKEY));if(r&&r.code){this.code=r.code;this.last=r.last||0}}catch(e){}},
+ load(){try{const r=JSON.parse(localStorage.getItem(SKEY));if(r&&r.code&&/^[A-Z2-9]{6}$/.test(r.code)){this.code=r.code;this.last=r.last||0}}catch(e){}},
  persist(){try{if(this.code)localStorage.setItem(SKEY,JSON.stringify({code:this.code,last:this.last}));else localStorage.removeItem(SKEY)}catch(e){}},
- enc(id){id=String(id).trim();if(/^\d+$/.test(id))return 'N'+BigInt(id).toString(36).toUpperCase();if(/^[0-9a-f]{24}$/i.test(id))return 'H'+BigInt('0x'+id).toString(36).toUpperCase();return 'R'+id},
- dec(code){const c=String(code).replace(/[^0-9a-z]/gi,'');const t=c[0].toUpperCase(),r=c.slice(1).toLowerCase();const big=s=>[...s].reduce((a,ch)=>a*36n+BigInt(parseInt(ch,36)),0n);
-  if(t==='N')return big(r).toString();if(t==='H')return big(r).toString(16).padStart(24,'0');if(t==='R')return String(code).replace(/[\s-]/g,'').slice(1);throw new Error('Code ungültig')},
- pretty(c){return c.replace(/(.{4})(?=.)/g,'$1-')},
- later(){if(!this.code)return;clearTimeout(this.timer);this.timer=setTimeout(()=>this.push(),2500)},
- async req(method,id,body){const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),12000);try{return await fetch(API+(id?'/'+encodeURIComponent(id):''),{method,headers:{'Content-Type':'application/json','Accept':'application/json'},body:body?JSON.stringify(body):undefined,signal:ctl.signal,cache:'no-store'})}finally{clearTimeout(to)}},
- async create(){const r=await this.req('POST',null,{app:'chem8b',state:S});if(!r.ok)throw new Error('Server antwortet mit '+r.status);
-  let id=r.headers.get('X-jsonblob')||r.headers.get('x-jsonblob');const loc=r.headers.get('Location');if(!id&&loc)id=loc.split('/').pop();
-  if(!id)throw new Error('Der Server hat keine Kennung zurückgegeben.');this.code=this.enc(id);this.last=Date.now();this.persist();return this.code},
- async push(){if(!this.code||this.busy)return;this.busy=true;try{const r=await this.req('PUT',this.dec(this.code),{app:'chem8b',state:S});if(r.ok){this.last=Date.now();this.persist();ui.status('Gespeichert und synchronisiert um '+new Date(this.last).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}))}else ui.status('Sync fehlgeschlagen ('+r.status+')',true)}catch(e){ui.status('Offline – wird später synchronisiert',true)}finally{this.busy=false}},
- async pull(reload){if(!this.code)return false;try{const r=await this.req('GET',this.dec(this.code));if(!r.ok){ui.status(r.status===404?'Code nicht (mehr) gefunden':'Sync fehlgeschlagen ('+r.status+')',true);return false}
-  const j=await r.json();const rs=j&&j.state;if(rs&&rs.ts>S.ts){S=Object.assign(blank(),rs);writeLocal();this.last=Date.now();this.persist();if(reload)location.reload();return true}
-  if(rs&&rs.ts<S.ts)this.push();else{this.last=Date.now();this.persist();ui.status('Synchronisiert')}return true}catch(e){ui.status('Offline – Sync gerade nicht möglich',true);return false}}};
+ gen(){const a=new Uint32Array(6);(window.crypto||{getRandomValues:x=>x.map(()=>Math.random()*4e9)}).getRandomValues(a);return [...a].map(x=>ALPH[x%ALPH.length]).join('')},
+ pretty:c=>c.slice(0,3)+'-'+c.slice(3),
+ url:c=>FB+'/saves/'+c+'.json',
+ later(){if(!this.code||!FB)return;clearTimeout(this.timer);this.timer=setTimeout(()=>this.push(),2000)},
+ async req(method,code,body){const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),12000);try{const r=await fetch(this.url(code),{method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,signal:ctl.signal,cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(to)}},
+ pack:()=>({app:'chem8b',ts:S.ts||Date.now(),data:JSON.stringify(S)}),
+ unpack(j){if(!j||j.app!=='chem8b'||typeof j.data!=='string')return null;try{return JSON.parse(j.data)}catch(e){return null}},
+ async create(){for(let i=0;i<6;i++){const c=this.gen();const ex=await this.req('GET',c);if(ex===null){if(!S.ts)S.ts=Date.now(),writeLocal();await this.req('PUT',c,this.pack());this.code=c;this.last=Date.now();this.persist();return c}}throw new Error('Kein freier Code gefunden')},
+ async push(){if(!this.code||!FB||this.busy)return;this.busy=true;try{await this.req('PUT',this.code,this.pack());this.last=Date.now();this.persist();ui.status('Synchronisiert um '+new Date(this.last).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}))}catch(e){ui.status('Offline – wird später synchronisiert',true)}finally{this.busy=false}},
+ async pull(reload){if(!this.code||!FB)return false;try{const j=await this.req('GET',this.code);if(j===null){ui.status('Dieser Code existiert nicht mehr – bitte neu verbinden.',true);return false}
+  const rs=this.unpack(j);if(rs&&(rs.ts||0)>(S.ts||0)){S=Object.assign(blank(),rs);writeLocal();this.last=Date.now();this.persist();if(reload)location.reload();return true}
+  if(rs&&(rs.ts||0)<(S.ts||0))await this.push();else{this.last=Date.now();this.persist();ui.status('Alles synchron')}return true}catch(e){ui.status('Offline – Sync gerade nicht möglich',true);return false}}};
 Sync.load();
 
 const ui={status(t,bad){const el=$('#syst');if(el){el.textContent=t;el.style.color=bad?'var(--red)':'var(--green)'}},
  render(){const el=$('#sync');if(!el)return;
   el.innerHTML='<h2 class="plain">Speicherstand</h2><p>Dein Fortschritt wird <b>automatisch auf diesem Gerät</b> gespeichert: Karteikarten mit Fehlern, Trainer-Ergebnisse und Fehler, Mini-Quizze, Lückentext'+($('#test')?' und deine Probetest-Punkte':'')+'.</p>'+
-  '<div class="panel lab"><h4>Über mehrere Geräte synchronisieren</h4>'+(Sync.code?
-   '<p>Dieses Gerät ist verbunden. Gib den Code auf deinem anderen Gerät ein:</p><div class="code" id="cd">'+Sync.pretty(Sync.code)+'</div><div class="row"><button class="btn" type="button" id="cp">Code kopieren</button><button class="btn green" type="button" id="sn">Jetzt synchronisieren</button><button class="btn" type="button" id="dc">Gerät trennen</button></div><p class="status" id="syst">'+(Sync.last?'Zuletzt synchronisiert: '+new Date(Sync.last).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'')+'</p>':
-   '<p>Erstelle einen Code auf diesem Gerät – oder gib den Code ein, den du auf einem anderen Gerät bekommen hast.</p><div class="row"><button class="btn green" type="button" id="mk">Sync-Code erstellen</button></div><div class="row"><input class="inp" id="ci" placeholder="Code eingeben, z. B. NABC-DEFG-HIJK" autocapitalize="characters" autocomplete="off" spellcheck="false" style="flex:1 1 220px"><button class="btn dark" type="button" id="cn">Verbinden</button></div><p class="status" id="syst"></p>')+
-   '<p class="small">Gespeichert wird nur dein Lernfortschritt, keine Namen – beim kostenlosen Dienst jsonblob.com. Wer deinen Code hat, kann den Stand sehen und ändern; gib ihn also nur auf deinen eigenen Geräten ein.</p></div>'+
-  '<div class="panel"><h4>Notlösung ohne Internet-Sync <small>Speicherstand als Text kopieren und auf dem anderen Gerät einfügen.</small></h4><div class="row"><button class="btn" type="button" id="ex">Speicherstand als Text kopieren</button></div><textarea class="inp" id="tx" placeholder="Hier einen kopierten Speicherstand einfügen"></textarea><div class="row"><button class="btn" type="button" id="im">Eingefügten Stand laden</button></div><p class="status" id="txs"></p></div>'+
+  '<div class="panel lab"><h4>Über mehrere Geräte synchronisieren</h4>'+(!FB?'<p><b>Der Sync wird gerade eingerichtet.</b> Bis dahin funktioniert die Notlösung weiter unten.</p>':Sync.code?
+   '<p>Dieses Gerät ist verbunden. Gib diesen Code auf deinem anderen Gerät ein:</p><div class="code">'+Sync.pretty(Sync.code)+'</div><div class="row"><button class="btn" type="button" id="cp">Code kopieren</button><button class="btn green" type="button" id="sn">Jetzt synchronisieren</button><button class="btn" type="button" id="dc">Gerät trennen</button></div><p class="status" id="syst">'+(Sync.last?'Zuletzt synchronisiert: '+new Date(Sync.last).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'')+'</p>':
+   '<p>Erstelle einen Code auf diesem Gerät – oder gib den Code ein, den du auf einem anderen Gerät bekommen hast.</p><div class="row"><button class="btn green" type="button" id="mk">Sync-Code erstellen</button></div><div class="row"><input class="inp" id="ci" placeholder="Code, z. B. K7P-M2X" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="9" style="flex:1 1 160px;font-size:20px;letter-spacing:2px"><button class="btn dark" type="button" id="cn">Verbinden</button></div><p class="small">Achtung: Beim Verbinden übernimmt dieses Gerät den Stand vom Code. Was hier vorher gespeichert war, wird ersetzt.</p><p class="status" id="syst"></p>')+
+   '<p class="small">Gespeichert wird nur dein Lernfortschritt, keine Namen. Wer deinen Code kennt, kann den Stand sehen und ändern – gib ihn also nur auf deinen eigenen Geräten ein.</p></div>'+
+  '<div class="panel"><h4>Notlösung ohne Sync <small>Speicherstand als Text kopieren und auf dem anderen Gerät einfügen.</small></h4><div class="row"><button class="btn" type="button" id="ex">Speicherstand als Text kopieren</button></div><textarea class="inp" id="tx" placeholder="Hier einen kopierten Speicherstand einfügen"></textarea><div class="row"><button class="btn" type="button" id="im">Eingefügten Stand laden</button></div><p class="status" id="txs"></p></div>'+
   '<div class="panel"><h4>Neu anfangen</h4><div class="row"><button class="btn" type="button" id="wipe">Fortschritt auf diesem Gerät löschen</button></div></div>';
-  const st=(t,bad)=>ui.status(t,bad),copy=async(t,okMsg,el2)=>{try{await navigator.clipboard.writeText(t);(el2||st)(okMsg)}catch(e){const ta=$('#tx');ta.value=t;ta.select();(el2||st)('Markiert – jetzt manuell kopieren')}};
-  if(Sync.code){$('#cp').onclick=()=>copy(Sync.pretty(Sync.code),'Code kopiert');$('#sn').onclick=async()=>{st('Synchronisiere …');const ch=await Sync.pull(true);if(ch!==false)Sync.push()};
+  const st=(t,bad)=>ui.status(t,bad),copy=async(t,okMsg,fb)=>{try{await navigator.clipboard.writeText(t);(fb||st)(okMsg)}catch(e){const ta=$('#tx');ta.value=t;ta.select();(fb||st)('Markiert – jetzt manuell kopieren')}};
+  if(FB&&Sync.code){$('#cp').onclick=()=>copy(Sync.pretty(Sync.code),'Code kopiert');$('#sn').onclick=async()=>{st('Synchronisiere …');await Sync.pull(true)};
    const dc=$('#dc');dc.onclick=()=>{if(dc.dataset.sure){Sync.code=null;Sync.last=0;Sync.persist();ui.render()}else{dc.dataset.sure=1;dc.textContent='Wirklich trennen? (Fortschritt bleibt hier)';dc.classList.add('red')}}}
-  else{$('#mk').onclick=async()=>{st('Erstelle Code …');try{await Sync.create();ui.render();ui.status('Fertig! Code auf dem anderen Gerät eingeben.')}catch(e){st('Hat nicht geklappt: '+e.message+' – nimm vorerst die Text-Notlösung.',true)}};
-   $('#cn').onclick=async()=>{const v=$('#ci').value.trim();if(v.replace(/[^0-9a-z]/gi,'').length<5){st('Bitte den vollständigen Code eingeben.',true);return}
-    try{Sync.dec(v)}catch(e){st('Der Code ist ungültig.',true);return}
-    const prev=Sync.code;Sync.code=v.replace(/[^0-9a-z]/gi,'').toUpperCase();st('Verbinde …');
-    try{const r=await Sync.req('GET',Sync.dec(Sync.code));if(!r.ok){Sync.code=prev;st(r.status===404?'Diesen Code gibt es nicht.':'Verbinden fehlgeschlagen ('+r.status+')',true);return}
-     const j=await r.json();if(!j||j.app!=='chem8b'){Sync.code=prev;st('Das ist kein Code dieser Lernseite.',true);return}
-     S=Object.assign(blank(),j.state||{});writeLocal();Sync.last=Date.now();Sync.persist();location.reload()}catch(e){Sync.code=prev;st('Keine Verbindung zum Server – nochmal versuchen.',true)}}}
-  const txs=t=>{const e=$('#txs');e.textContent=t};
+  else if(FB){$('#mk').onclick=async()=>{st('Erstelle Code …');try{await Sync.create();ui.render();ui.status('Fertig! Gib den Code auf dem anderen Gerät ein.')}catch(e){st('Hat nicht geklappt ('+e.message+'). Prüf die Internetverbindung.',true)}};
+   const ci=$('#ci');ci.oninput=()=>{const c=ci.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);ci.value=c.length>3?c.slice(0,3)+'-'+c.slice(3):c};
+   $('#cn').onclick=async()=>{const c=ci.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6){st('Der Code hat 6 Zeichen.',true);return}
+    st('Verbinde …');try{const j=await Sync.req('GET',c);if(j===null){st('Diesen Code gibt es nicht. Vertippt?',true);return}const rs=Sync.unpack(j);if(!rs){st('Das ist kein Code dieser Lernseite.',true);return}
+     S=Object.assign(blank(),rs);writeLocal();Sync.code=c;Sync.last=Date.now();Sync.persist();location.reload()}catch(e){st('Keine Verbindung zum Server – nochmal versuchen.',true)}}}
+  const txs=t=>{$('#txs').textContent=t};
   $('#ex').onclick=()=>{const t='CHEM8B:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));copy(t,'Speicherstand kopiert – auf dem anderen Gerät hier einfügen.',txs)};
   $('#im').onclick=()=>{try{const t=$('#tx').value.trim().replace(/^CHEM8B:/,'');const o=JSON.parse(decodeURIComponent(escape(atob(t))));if(!o||typeof o!=='object'||!('tr' in o))throw 0;S=Object.assign(blank(),o);S.ts=Date.now();writeLocal();Sync.later();location.reload()}catch(e){txs('Das sieht nicht nach einem gültigen Speicherstand aus.')}};
   const w=$('#wipe');w.onclick=()=>{if(w.dataset.sure){S=blank();save();location.reload()}else{w.dataset.sure=1;w.textContent='Wirklich alles löschen?';w.classList.add('red')}}}};
 ui.render();
-if(Sync.code){Sync.pull(true);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')Sync.pull(true)})}
+if(FB){if(Sync.code)Sync.pull(true);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Sync.code)Sync.pull(true)});setInterval(()=>{if(Sync.code&&document.visibilityState==='visible'&&!document.activeElement.matches('input,textarea'))Sync.pull(true)},60000)}
+
+/* ================= Einklappen (Kapitel, Quizze, Baukästen) ================= */
+(function(){if(!S.fold)S.fold={};
+ $$('details[data-k]').forEach(d=>{const k=d.dataset.k;if(k in S.fold)d.open=!!S.fold[k];d.addEventListener('toggle',()=>{S.fold[k]=d.open;save()})});
+ const all=on=>{$$('#sum details.chap').forEach(d=>{d.open=on})};
+ const a=$('#fopen'),b=$('#fclose');if(a)a.onclick=()=>all(true);if(b)b.onclick=()=>all(false)})();
+
+/* Mindmap auf/zu */
+(function(){const o=$('#mmopen'),c=$('#mmclose');if(o)o.onclick=()=>$$('.mm details').forEach(d=>d.open=true);if(c)c.onclick=()=>$$('.mm details').forEach(d=>d.open=false)})();
+
+/* ================= Podcast: lange Folge, sobald hochgeladen ================= */
+(function(){$$('[data-ep]').forEach(box=>{const src=box.dataset.ep;fetch(src,{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok){box.innerHTML='<audio controls preload="metadata" style="width:100%"><source src="'+src+'" type="audio/mp4">Dein Browser kann die Datei nicht abspielen – <a href="'+src+'">herunterladen</a>.</audio>'}}).catch(()=>{})})})();
 
 /* Probetest: Lösung + Punkte-Auswertung (gespeichert und synchronisiert) */
 (function(){const T=$('#test');if(!T)return;const box=$('#tscore');
