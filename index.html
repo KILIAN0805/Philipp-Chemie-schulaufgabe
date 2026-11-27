@@ -1,69 +1,27 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon.ico" sizes="32x32">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b4f6c">
-<meta name="apple-mobile-web-app-title" content="Chemie 8B">
-<title>Chemie 8B – Lernseite zur 1. Schulaufgabe</title><style>
-* { box-sizing: border-box; }
-body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.5pt; line-height: 1.38; color: #1d1d1f; margin: 0; }
-h1 { font-size: 19pt; margin: 0 0 2mm; color: #0b4f6c; }
-.sub { color: #555; margin-bottom: 5mm; font-size: 9.5pt; }
-h2 { font-size: 13.5pt; color: #fff; background: #0b4f6c; padding: 1.6mm 3mm; border-radius: 2mm; margin: 6mm 0 3mm; break-after: avoid; }
-h3 { font-size: 11.5pt; color: #0b4f6c; margin: 4mm 0 1.5mm; border-bottom: 1.2px solid #9cc7d8; padding-bottom: .6mm; break-after: avoid; }
-table { border-collapse: collapse; width: 100%; margin: 1.5mm 0 3mm; font-size: 9.6pt; break-inside: avoid; }
-th, td { border: 1px solid #9aa7b0; padding: 1.3mm 2mm; vertical-align: top; text-align: left; }
-th { background: #e3f0f5; }
-ul, ol { margin: 1mm 0 2.5mm; padding-left: 6mm; }
-li { margin: .5mm 0; }
-.box { border: 1.5px solid #e0a100; background: #fff8e1; border-radius: 2mm; padding: 2mm 3mm; margin: 2.5mm 0; break-inside: avoid; }
-.warn { border-color: #c0392b; background: #fdecea; }
-.tip { border-color: #2e8b57; background: #eaf7ef; }
-.fig { text-align: center; margin: 2mm 0; break-inside: avoid; }
-.fig .cap { font-size: 8.5pt; color: #555; }
-.two { display: flex; gap: 5mm; } .two > div { flex: 1; }
-sub, sup { font-size: 70%; }
-.small { font-size: 8.8pt; color: #555; }
-
-body{max-width:900px;margin:0 auto;padding:0 14px 60px;background:#f6f9fb}
-header{background:#0b4f6c;color:#fff;margin:0 -14px;padding:18px 20px 0}
-header h1{color:#fff;margin:0 0 4px} header p{margin:0 0 12px;opacity:.85}
-nav{display:flex;flex-wrap:wrap;gap:4px} nav button{background:#0e6489;color:#fff;border:0;padding:10px 14px;border-radius:8px 8px 0 0;font-size:11pt;cursor:pointer}
-nav button.on{background:#f6f9fb;color:#0b4f6c;font-weight:bold}
-section.tab{display:none;background:#fff;padding:16px 18px;border-radius:0 0 10px 10px;box-shadow:0 1px 4px #0001} section.tab.on{display:block}
-.two{flex-wrap:wrap} svg{max-width:100%;height:auto} table{display:table}
-.flash{width:100%;max-width:520px;min-height:260px;margin:16px auto;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
-.inner{position:relative;min-height:260px}
-.side{position:absolute;inset:0;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;box-shadow:0 3px 12px #0002;transition:opacity .25s}
-.fr{background:#0b4f6c;color:#fff;font-size:15pt;font-weight:bold;opacity:1}
-.bk{background:#fff;border:2px solid #0b4f6c;font-size:11.5pt;line-height:1.5;opacity:0;pointer-events:none}
-.flash.flip .fr{opacity:0;pointer-events:none}.flash.flip .bk{opacity:1}
-.hint{position:absolute;bottom:8px;right:12px;font-size:8.5pt;opacity:.7}
-.ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap} .ctrl button,.btn{background:#0b4f6c;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:11pt;cursor:pointer;text-decoration:none;display:inline-block}
-.ctrl button.g{background:#2e8b57} .ctrl button.r{background:#c0392b}
-#stat{text-align:center;color:#555;margin:6px}
-.lines{border-bottom:1px solid #ccc;height:26px} .aufg h4{display:flex;justify-content:space-between}
-#loes{display:none} .ph{border:2px dashed #9aa7b0;border-radius:10px;padding:20px;text-align:center;color:#666}
-audio{width:100%} img.mm{max-width:100%;border:1px solid #ddd;border-radius:8px}
-.dl a{display:block;margin:8px 0}
-</style></head><body>
-<header><h1>Chemie 8B – 1. Schulaufgabe</h1><p>Zusammenfassung · Karteikarten · Podcast · Mindmap</p>
-<nav><button data-t="sum" class="on">Zusammenfassung</button><button data-t="cards">Karteikarten</button><button data-t="pod">Podcast</button><button data-t="mind">Mindmap</button><button data-t="dl">Downloads</button></nav></header>
-<section class="tab on" id="sum">
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chemie 8B – Lernseite zur 1. Schulaufgabe</title>
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="32x32"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#fbf7ef"><meta name="apple-mobile-web-app-title" content="Chemie 8B">
+<link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css"></head><body>
+<header><div class="brand"><img src="icons/icon-180.png" alt=""><h1>Chemie 8B<small>Lernseite zur 1. Schulaufgabe</small></h1></div><nav><button type="button" data-t="sum" class="on">Zusammenfassung</button><button type="button" data-t="cards">Karteikarten</button><button type="button" data-t="trainer">Trainer</button><button type="button" data-t="pod">Podcast</button><button type="button" data-t="mind">Mindmap</button><button type="button" data-t="dl">Downloads</button><button type="button" data-t="sync">Speicherstand</button></nav></header>
+<section class="tab on" id="sum"><div class="ixbar"><button class="switch" type="button" id="ixsw" aria-pressed="false"><span class="knob"></span><span>Interaktiv-Modus: <span id="ixstate">aus</span></span></button><span class="ixinfo">Lückentext, Mini-Quizze und Baukästen zum Ausprobieren</span>
+<div class="gapbar"><div class="prog"><i id="gp"></i></div><span id="gt" class="small"></span><button class="btn" type="button" id="gopen">Alle aufdecken</button><button class="btn" type="button" id="gclose">Neu verdecken</button></div></div>
 
 
-<h2>0 · Was ist Chemie?</h2>
+<h2 class=""><span class="tile"><i>0</i><em>Ch</em></span><span>Was ist Chemie?</span></h2>
 <p>Chemie ist die Naturwissenschaft, die sich mit <b>Stoffen</b>, ihren <b>Eigenschaften</b> und <b>Stoffänderungen</b> beschäftigt.</p>
-<table>
+<div class="tw"><table>
 <tr><th></th><th>Physikalischer Vorgang</th><th>Chemische Reaktion</th></tr>
 <tr><td><b>Was passiert?</b></td><td>Nur der <b>Zustand</b> eines Stoffes ändert sich (Aggregatzustand, Form, Zerkleinern, Lösen)</td><td>Es entstehen <b>neue Stoffe mit neuen Eigenschaften</b></td></tr>
 <tr><td><b>Beispiele</b></td><td>Eis schmilzt, Wasser verdampft, Zucker löst sich in Tee, Glas zerbricht</td><td>Holz verbrennt, Eisen rostet, Kuchen wird gebacken, Magnesium verbrennt zu weißem Pulver</td></tr>
-</table>
+</table></div>
 <p><b>Aufgaben der Chemie:</b> Analyse (Untersuchung) von Stoffen · Synthese (Herstellung) von Stoffen · Beschreiben von Energieumsätzen.</p>
 
-<h2>1 · Stofferkennung</h2>
-<h3>1.1 Stofferkennung mit den Sinnesorganen</h3>
+<div class="panel quiz ixonly" data-q="0" data-title="Was ist Chemie?"></div>
+<h2 class="c2"><span class="tile"><i>1</i><em>Se</em></span><span>Stofferkennung</span></h2>
+<h3 class="dot">1.1 Stofferkennung mit den Sinnesorganen</h3>
 <ul>
 <li><b>Geruch:</b> nur „chemisch riechen“ → mit der Hand vorsichtig zufächeln.</li>
 <li><b>Geschmack:</b> Geschmacksproben sind im Chemieunterricht <b>strengstens verboten</b>.</li>
@@ -71,28 +29,30 @@ audio{width:100%} img.mm{max-width:100%;border:1px solid #ddd;border-radius:8px}
 <li><b>Fühlen:</b> Oberfläche, Beschaffenheit, Verformbarkeit.</li>
 <li><b>Sehen (Optik):</b> Farbe (Schwefel gelb, Wasser farblos), Aggregatzustand (fest (s), flüssig (l), gasförmig (g)), Glanz (bestimmte Metalle).</li>
 </ul>
-<h3>1.2 Stofferkennung mit chemischen Untersuchungen (experimentell)</h3>
-<table>
-<tr><th style="width:28%">Eigenschaft</th><th>Merken</th></tr>
+<h3 class="dot">1.2 Stofferkennung mit chemischen Untersuchungen (experimentell)</h3>
+<div class="tw"><table>
+<tr><th>Eigenschaft</th><th>Merken</th></tr>
 <tr><td>Sauer / alkalisch</td><td><b>Indikatoren</b> = Farbstoffe, die in sauren, neutralen und alkalischen Lösungen unterschiedliche Farben annehmen. Universalindikator: <b>sauer → rot</b> (Essigsäure), <b>neutral → grün</b> (Wasser), <b>alkalisch → blau</b> (Seifenlösung)</td></tr>
 <tr><td>Elektrische Leitfähigkeit</td><td>Leitungswasser leitet den Strom, destilliertes Wasser nicht.</td></tr>
 <tr><td>Magnetisierbarkeit</td><td>Nur <b>Eisen, Nickel, Cobalt</b> (Merkspruch: „Fe-Ni-Co“).</td></tr>
 <tr><td>Löslichkeit</td><td>Hängt vom <b>Lösungsmittel</b> ab (Wasser, Benzin, Aceton, Alkohol): Öl löst sich in Benzin, nicht in Wasser.</td></tr>
 <tr><td>Schmelz- / Siedetemperatur</td><td>Schmelztemperatur: fest → flüssig · Siedetemperatur: flüssig → gasförmig. Typische Kennwerte eines Reinstoffs.</td></tr>
 <tr><td>Dichte</td><td>Gleich große Körper können unterschiedlich schwer sein → unterschiedliche Dichte (Styropor vs. Holz).</td></tr>
-</table>
-<h3>1.3 Nachweisreaktionen</h3>
-<table>
+</table></div>
+<div class="panel lab ixonly" data-w="ind"></div>
+<h3 class="dot">1.3 Nachweisreaktionen</h3>
+<div class="tw"><table>
 <tr><th>Stoff</th><th>Nachweis</th><th>Durchführung</th><th>Positives Ergebnis</th></tr>
 <tr><td>Sauerstoff</td><td><b>Glimmspanprobe</b></td><td>Glimmenden Holzspan ins Reagenzglas halten</td><td>Span <b>flammt auf</b> / brennt wieder</td></tr>
 <tr><td>Wasserstoff</td><td><b>Knallgasprobe</b></td><td>Reagenzglas mit dem Gas (Öffnung nach unten) an die Flamme halten</td><td>Wasserstoff + Luft = Knallgas → <b>„Plopp“</b> bzw. Pfeifen</td></tr>
 <tr><td>Kohlenstoffdioxid</td><td><b>Kalkwasserprobe</b></td><td>Gas in Kalkwasser einleiten</td><td>Klares Kalkwasser wird <b>trüb / milchig-weiß</b></td></tr>
 <tr><td>Wasser</td><td><b>Watesmo-Papier</b></td><td>Papier mit der Flüssigkeit berühren</td><td>Weißes Papier färbt sich <b>blau</b></td></tr>
-</table>
+</table></div>
 <div class="box tip"><b>Prüfungs-Tipp:</b> Immer drei Dinge nennen: Name des Nachweises · was man macht · was man beobachtet.</div>
 
-<h2>2 · Aufbau der Materie</h2>
-<h3>2.1 Das stoffbezogene Ordnungssystem</h3>
+<div class="panel quiz ixonly" data-q="1" data-title="Stofferkennung"></div>
+<h2 class="c3"><span class="tile"><i>2</i><em>Am</em></span><span>Aufbau der Materie</span></h2>
+<h3 class="dot">2.1 Das stoffbezogene Ordnungssystem</h3>
 <div class="two"><div>
 <p><b>Element:</b> Reinstoff, der sich <b>nicht</b> in andere Stoffe zerlegen lässt (z. B. Wasserstoff, Gold).</p>
 <p><b>Verbindung:</b> Reinstoff, der sich in die Elemente <b>zerlegen</b> lässt (z. B. Wasser → Wasserstoff + Sauerstoff).</p>
@@ -108,41 +68,42 @@ audio{width:100%} img.mm{max-width:100%;border:1px solid #ddd;border-radius:8px}
 <text x="150" y="98" text-anchor="middle" font-size="9.5">Eigenschaften von</text><text x="150" y="110" text-anchor="middle" font-size="9.5">beiden (z. B. Si, Ge)</text>
 <text x="254" y="98" text-anchor="middle" font-size="9.5">z. B. O, N, S,</text><text x="254" y="110" text-anchor="middle" font-size="9.5">Cl, Edelgase</text>
 </svg><div class="cap">Einteilung der Elemente</div></div></div>
-<table>
+<div class="tw"><table>
 <tr><th></th><th>Metalle</th><th>Nichtmetalle</th></tr>
 <tr><td>Dichte</td><td>meist hoch</td><td>in der Regel gering</td></tr>
 <tr><td>Schmelz-/Siedetemperatur</td><td>meist hoch</td><td>in der Regel gering</td></tr>
 <tr><td>Glanz</td><td>metallischer Glanz</td><td>kein Metallglanz</td></tr>
 <tr><td>Leitfähigkeit</td><td>leiten Wärme und Strom</td><td>leiten meist nicht</td></tr>
-</table>
+</table></div>
 
-<h3>Aggregatzustand bei Raumtemperatur (RT ≈ 20–25 °C) ermitteln</h3>
+<h3 class="dot">Aggregatzustand bei Raumtemperatur (RT ≈ 20–25 °C) ermitteln</h3>
 <p>Man zeichnet einen Temperaturstrahl mit Schmelztemperatur (Smp), Siedetemperatur (Sdp) und RT. Liegt RT <b>unter</b> Smp → fest; <b>zwischen</b> Smp und Sdp → flüssig; <b>über</b> Sdp → gasförmig.</p>
 <div class="fig">
 <svg width="620" height="70" viewBox="0 0 620 70" font-family="DejaVu Sans" font-size="11">
-<line x1="20" y1="35" x2="600" y2="35" stroke="#0b4f6c" stroke-width="2" marker-end="url(#a)"/>
-<defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0b4f6c"/></marker></defs>
+<line x1="20" y1="35" x2="600" y2="35" stroke="#0b4f6c" stroke-width="2" marker-end="url(#arr)"/>
+<defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0b4f6c"/></marker></defs>
 <line x1="170" y1="27" x2="170" y2="43" stroke="#c0392b" stroke-width="2"/><text x="170" y="20" text-anchor="middle">Smp −7 °C</text>
 <line x1="300" y1="27" x2="300" y2="43" stroke="#2e8b57" stroke-width="2"/><text x="300" y="20" text-anchor="middle">RT</text>
 <line x1="450" y1="27" x2="450" y2="43" stroke="#c0392b" stroke-width="2"/><text x="450" y="20" text-anchor="middle">Sdp 59 °C</text>
 <text x="90" y="58" text-anchor="middle" fill="#555">fest (s)</text><text x="310" y="58" text-anchor="middle" fill="#555">flüssig (l)</text><text x="525" y="58" text-anchor="middle" fill="#555">gasförmig (g)</text>
 <text x="600" y="58" text-anchor="end">T in °C</text>
 </svg><div class="cap">Beispiel Brom: RT liegt zwischen Smp und Sdp → Brom ist bei RT flüssig</div></div>
-<table>
+<div class="tw"><table>
 <tr><th>Element</th><th>Smp</th><th>Sdp</th><th>Bei RT</th></tr>
 <tr><td>Brom</td><td>−7 °C</td><td>59 °C</td><td>flüssig</td></tr>
 <tr><td>Magnesium</td><td>650 °C</td><td>ca. 1100 °C</td><td>fest</td></tr>
 <tr><td>Wasserstoff</td><td>−259 °C</td><td>−253 °C</td><td>gasförmig</td></tr>
-</table>
+</table></div>
 
-<h3>Das Periodensystem der Elemente (PSE)</h3>
+<div class="panel lab ixonly" data-w="temp"></div>
+<h3 class="dot">Das Periodensystem der Elemente (PSE)</h3>
 <ul>
 <li><b>Periode</b> = Zeile (1–7). Jede Periode beginnt mit einem Alkalimetall (bzw. H) und endet mit einem Edelgas.</li>
 <li><b>Gruppe</b> = Spalte. Elemente einer Gruppe haben ähnliche Eigenschaften.</li>
 <li><b>Ordnungszahl</b> = Nummer des Elements = Anzahl der Protonen. <b>Atommasse</b> = (relative) Masse eines Atoms in u.</li>
 </ul>
 <div class="two"><div>
-<table>
+<div class="tw"><table>
 <tr><th>Hauptgruppe</th><th>Name</th></tr>
 <tr><td>I</td><td>Alkalimetalle (H ist Sonderfall)</td></tr>
 <tr><td>II</td><td>Erdalkalimetalle</td></tr>
@@ -152,7 +113,7 @@ audio{width:100%} img.mm{max-width:100%;border:1px solid #ddd;border-radius:8px}
 <tr><td>VI</td><td>Chalkogene</td></tr>
 <tr><td>VII</td><td>Halogene</td></tr>
 <tr><td>VIII</td><td>Edelgase</td></tr>
-</table></div><div class="fig">
+</table></div></div><div class="fig">
 <svg width="230" height="150" viewBox="0 0 230 150" font-family="DejaVu Sans">
 <rect x="60" y="15" width="110" height="110" rx="6" fill="#fff" stroke="#0b4f6c" stroke-width="2"/>
 <text x="75" y="45" font-size="13">12,0</text><text x="75" y="105" font-size="13">6</text>
@@ -164,17 +125,17 @@ audio{width:100%} img.mm{max-width:100%;border:1px solid #ddd;border-radius:8px}
 </svg><div class="cap">Was im PSE-Kästchen steht</div></div></div>
 <p class="small">Beispiele aus deinen Übungen: Halogen, das bei RT flüssig ist = Brom · III. HG, 3. Periode = Aluminium · III. HG, 4. P. = Gallium (fest) · VII. HG, 1. P. = gibt es nicht! · I. HG, 6. P. = Caesium (fest) · II. HG, 3. P. = Magnesium (fest) · I. HG, 1. P. = Wasserstoff (gasförmig) · V. HG, 5. P. = Antimon (fest) · VII. HG, 3. P. = Chlor (gasförmig).</p>
 
-<h3>2.2 Metalle</h3>
+<h3 class="dot">2.2 Metalle</h3>
 <p><b>Eigenschaften:</b> 1. Wärmeleitfähigkeit · 2. elektrische Leitfähigkeit · 3. metallischer Glanz · 4. mechanische Verformbarkeit.</p>
 <p><b>Versuch Wärmeleitfähigkeit:</b> Wachstropfen auf ein Metallblech, Blech an einem Ende mit Teelicht erhitzen. Beobachtung: Das Wachs schmilzt nach und nach. Erklärung: Metalle sind gute Wärmeleiter.</p>
 <p><b>Teilchenebene:</b> Die Atome der Metalle ordnen sich im <b>festen</b> Zustand in großen <b>Atomverbänden</b> an, die wegen ihrer regelmäßigen Struktur <b>Metallgitter</b> heißen. Zwischen den Metallatomen herrschen <b>ungerichtete</b> Anziehungskräfte (in alle Richtungen).</p>
-<table>
+<div class="tw"><table>
 <tr><th>Eigenschaft</th><th>Erklärung im Teilchenmodell</th></tr>
 <tr><td>Wärmeleitfähigkeit</td><td>Die Atome sitzen nicht unbewegt auf ihren Gitterplätzen, sondern schwingen. Wird erhitzt, schwingen die Atome schneller, stoßen an ihre Nachbarn und geben so die Energie weiter.</td></tr>
 <tr><td>Verformbarkeit</td><td>Beim Biegen/Hämmern werden Atomschichten aneinander vorbeigeschoben. Wegen der ungerichteten Anziehungskräfte halten sie trotzdem zusammen → Metall bricht nicht.</td></tr>
-</table>
+</table></div>
 
-<h3>2.3 Nichtmetalle</h3>
+<h3 class="dot">2.3 Nichtmetalle</h3>
 <div class="fig">
 <svg width="660" height="150" viewBox="0 0 660 150" font-family="DejaVu Sans" font-size="10.5">
 <rect x="270" y="4" width="120" height="24" rx="5" fill="#2e8b57"/><text x="330" y="20" fill="#fff" text-anchor="middle">Nichtmetalle</text>
@@ -189,31 +150,31 @@ audio{width:100%} img.mm{max-width:100%;border:1px solid #ddd;border-radius:8px}
 <text x="330" y="142" text-anchor="middle" fill="#c0392b" font-weight="bold">Zweiatomig: H₂, O₂, N₂, Cl₂, Br₂, I₂, F₂ → Merkwort „HONClBrIF“</text>
 </svg></div>
 
-<h3>2.3.2 Die chemische Formel</h3>
+<h3 class="dot">2.3.2 Die chemische Formel</h3>
 <p><b>H<sub>2</sub>O:</b> H und O sind Elementsymbole. Die tiefgestellte 2 (<b>Index</b>) sagt: 2 Wasserstoffatome im Molekül. Eine 1 wird nie geschrieben. Die große Zahl vor der Formel (<b>Koeffizient</b>) gibt die Anzahl der Moleküle an: 3 H<sub>2</sub>O = 3 Wassermoleküle.</p>
-<table>
+<div class="tw"><table>
 <tr><th>Formel</th><th>Bedeutung</th></tr>
 <tr><td>2 SO<sub>2</sub></td><td>2 Schwefeldioxid-Moleküle; je 1 Schwefelatom und 2 Sauerstoffatome</td></tr>
 <tr><td>4 NH<sub>3</sub></td><td>4 Ammoniak-Moleküle; je 1 Stickstoffatom und 3 Wasserstoffatome</td></tr>
 <tr><td>2 CCl<sub>4</sub></td><td>2 Kohlenstofftetrachlorid-Moleküle; je 1 Kohlenstoffatom und 4 Chloratome</td></tr>
-</table>
+</table></div>
 <p class="small">Farben im Kugelmodell: Wasserstoff weiß · Kohlenstoff schwarz · Stickstoff blau · Sauerstoff rot · Schwefel gelb · Chlor grün.</p>
 
-<h3>2.3.3 Benennung binärer Verbindungen</h3>
+<h3 class="dot">2.3.3 Benennung binärer Verbindungen</h3>
 <p><b>Name des 1. Elements + Name des 2. Elements + Endung „-id“</b>, davor griechische Zahlwörter:</p>
-<table><tr><td>1 = mono</td><td>2 = di</td><td>3 = tri</td><td>4 = tetra</td><td>5 = penta</td><td>6 = hexa</td></tr></table>
-<table><tr><th>Element an 2. Stelle</th><th>Name</th><th>Element an 2. Stelle</th><th>Name</th></tr>
+<div class="tw"><table><tr><td>1 = mono</td><td>2 = di</td><td>3 = tri</td><td>4 = tetra</td><td>5 = penta</td><td>6 = hexa</td></tr></table></div>
+<div class="tw"><table><tr><th>Element an 2. Stelle</th><th>Name</th><th>Element an 2. Stelle</th><th>Name</th></tr>
 <tr><td>Sauerstoff</td><td>-oxid</td><td>Phosphor</td><td>-phosphid</td></tr>
 <tr><td>Wasserstoff</td><td>-hydrid</td><td>Schwefel</td><td>-sulfid</td></tr>
 <tr><td>Kohlenstoff</td><td>-carbid</td><td>Stickstoff</td><td>-nitrid</td></tr>
-<tr><td colspan="4">Alle anderen: Wortstamm + id (Chlor → Chlorid, Fluor → Fluorid, Brom → Bromid, Iod → Iodid)</td></tr></table>
+<tr><td colspan="4">Alle anderen: Wortstamm + id (Chlor → Chlorid, Fluor → Fluorid, Brom → Bromid, Iod → Iodid)</td></tr></table></div>
 <div class="box warn"><b>Achtung:</b> „mono“ wird am <b>Anfang</b> (beim 1. Element) <b>nie</b> geschrieben! Also SiC = Siliciummonocarbid, nicht „Monosiliciummonocarbid“.</div>
-<table><tr><th>Formel</th><th>Name</th><th>Formel</th><th>Name</th></tr>
+<div class="tw"><table><tr><th>Formel</th><th>Name</th><th>Formel</th><th>Name</th></tr>
 <tr><td>H<sub>2</sub>O<sub>2</sub></td><td>Diwasserstoffdioxid</td><td>I<sub>2</sub>O<sub>5</sub></td><td>Diiodpentaoxid</td></tr>
 <tr><td>NH<sub>3</sub></td><td>Stickstofftrihydrid</td><td>HBr</td><td>Wasserstoffmonobromid</td></tr>
-<tr><td>SiC</td><td>Siliciummonocarbid</td><td>H<sub>2</sub>S</td><td>Diwasserstoffmonosulfid</td></tr></table>
+<tr><td>SiC</td><td>Siliciummonocarbid</td><td>H<sub>2</sub>S</td><td>Diwasserstoffmonosulfid</td></tr></table></div>
 
-<h3>2.3.4 Das Konzept der Bindigkeit (Wertigkeit)</h3>
+<h3 class="dot">2.3.4 Das Konzept der Bindigkeit (Wertigkeit)</h3>
 <p>Die <b>Bindigkeit</b> eines Atoms gibt an, wie viele Wasserstoffatome es binden (oder ersetzen) kann. H ist immer <b>I-bindig</b>, O ist <b>II-bindig</b>. In einer Verbindung müssen alle Bindigkeiten <b>ausgeglichen</b> sein. Nebengruppen-Elemente: Bindigkeit II, wenn nichts anderes angegeben ist.</p>
 <div class="fig">
 <svg width="560" height="135" viewBox="0 0 560 135" font-family="DejaVu Sans" font-size="12">
@@ -227,17 +188,19 @@ audio{width:100%} img.mm{max-width:100%;border:1px solid #ddd;border-radius:8px}
 1. Bindigkeiten (römisch) über die Symbole schreiben: <b>Al<sup>III</sup> O<sup>II</sup></b><br>
 2. Über Kreuz als Index nach unten: Al bekommt die 2, O bekommt die 3 → <b>Al<sub>2</sub>O<sub>3</sub></b><br>
 3. Wenn möglich kürzen: C<sup>IV</sup> O<sup>II</sup> → C<sub>2</sub>O<sub>4</sub> → <b>CO<sub>2</sub></b>; S<sup>II</sup> O<sup>II</sup> → S<sub>2</sub>O<sub>2</sub> → <b>SO</b></div>
-<table><tr><th>Elemente</th><th>Formel</th><th>Name</th></tr>
+<div class="tw"><table><tr><th>Elemente</th><th>Formel</th><th>Name</th></tr>
 <tr><td>Stickstoff (III) + Wasserstoff</td><td>NH<sub>3</sub></td><td>Stickstofftrihydrid (Ammoniak)</td></tr>
 <tr><td>Wasserstoff + Fluor</td><td>HF</td><td>Wasserstoffmonofluorid</td></tr>
 <tr><td>Phosphor (III) + Chlor</td><td>PCl<sub>3</sub></td><td>Phosphortrichlorid</td></tr>
 <tr><td>Phosphor (III) + Sauerstoff</td><td>P<sub>2</sub>O<sub>3</sub></td><td>Diphosphortrioxid</td></tr>
 <tr><td>Bor + Chlor</td><td>BCl<sub>3</sub></td><td>Bortrichlorid</td></tr>
 <tr><td>Schwefel (IV) + Sauerstoff</td><td>SO<sub>2</sub></td><td>Schwefeldioxid</td></tr>
-<tr><td>Neon + Wasserstoff</td><td colspan="2">geht nicht: Neon ist Edelgas (Bindigkeit 0)</td></tr></table>
+<tr><td>Neon + Wasserstoff</td><td colspan="2">geht nicht: Neon ist Edelgas (Bindigkeit 0)</td></tr></table></div>
 
-<h2>3 · Atombau</h2>
-<h3>3.1 Atommodell nach John Dalton (1808)</h3>
+<div class="panel lab ixonly" data-w="kreuz"></div>
+<div class="panel quiz ixonly" data-q="2" data-title="Aufbau der Materie"></div>
+<h2 class="c4"><span class="tile"><i>3</i><em>At</em></span><span>Atombau</span></h2>
+<h3 class="dot">3.1 Atommodell nach John Dalton (1808)</h3>
 <p>Dalton (englischer Naturforscher, 19. Jh.) stellte sich Atome als <b>Kugeln</b> vor. Grundannahmen:</p>
 <ol>
 <li>Jedes Element besteht aus kleinsten, nicht weiter teilbaren Teilchen, den <b>Atomen</b>.</li>
@@ -248,7 +211,7 @@ audio{width:100%} img.mm{max-width:100%;border:1px solid #ddd;border-radius:8px}
 </ol>
 <p class="small">Heute weiß man: Atome sind doch teilbar (Kern + Hülle), und nicht alle Atome eines Elements sind gleich schwer (Isotope).</p>
 
-<h3>3.2 Das Kern-Hülle-Modell nach Rutherford</h3>
+<h3 class="dot">3.2 Das Kern-Hülle-Modell nach Rutherford</h3>
 <div class="two"><div class="fig">
 <svg width="330" height="170" viewBox="0 0 330 170" font-family="DejaVu Sans" font-size="9.5">
 <rect x="5" y="70" width="45" height="35" fill="#888"/><text x="27" y="65" text-anchor="middle">Bleiblock</text><circle cx="40" cy="87" r="5" fill="#e67e22"/>
@@ -266,10 +229,10 @@ audio{width:100%} img.mm{max-width:100%;border:1px solid #ddd;border-radius:8px}
 <p><b>Erklärung:</b> Ein Atom besteht aus einem winzigen <b>Atomkern</b> und einer großen <b>Atomhülle</b>. Der Kern enthält fast die ganze Masse und ist positiv geladen → er lenkt die positiven α-Teilchen ab. Die Hülle ist negativ geladen und fast masselos/leer → keine Ablenkung.</p>
 </div></div>
 <div class="two"><div>
-<table><tr><th>Baustein</th><th>Symbol</th><th>Masse</th><th>Ladung</th><th>Ort</th></tr>
+<div class="tw"><table><tr><th>Baustein</th><th>Symbol</th><th>Masse</th><th>Ladung</th><th>Ort</th></tr>
 <tr><td>Proton</td><td>p<sup>+</sup></td><td>1 u</td><td>+1</td><td>Kern</td></tr>
 <tr><td>Neutron</td><td>n</td><td>1 u</td><td>0</td><td>Kern</td></tr>
-<tr><td>Elektron</td><td>e<sup>−</sup></td><td>≈ 0 u</td><td>−1</td><td>Hülle</td></tr></table>
+<tr><td>Elektron</td><td>e<sup>−</sup></td><td>≈ 0 u</td><td>−1</td><td>Hülle</td></tr></table></div>
 <p><b>Ordnungszahl</b> = Anzahl der Protonen = Anzahl der Elektronen (Kernladungszahl).<br>
 <b>Massenzahl</b> = Protonen + Neutronen (= Nukleonen, „Kernteilchen“).<br>
 <b>Neutronen</b> = Massenzahl − Ordnungszahl.</p>
@@ -281,29 +244,31 @@ audio{width:100%} img.mm{max-width:100%;border:1px solid #ddd;border-radius:8px}
 <text x="115" y="172" text-anchor="middle">Helium: 2 p⁺ (rot), 2 n (grau), 2 e⁻ (blau)</text>
 <text x="18" y="22" font-size="15">⁴₂He</text><text x="45" y="22" font-size="9">Massenzahl 4 · Ordnungszahl 2</text>
 </svg></div></div>
-<table><tr><th>Element</th><th>Atommasse</th><th>p⁺</th><th>e⁻</th><th>n</th></tr>
+<div class="tw"><table><tr><th>Element</th><th>Atommasse</th><th>p⁺</th><th>e⁻</th><th>n</th></tr>
 <tr><td>Lithium ⁷₃Li</td><td>7 u</td><td>3</td><td>3</td><td>4</td></tr>
 <tr><td>Stickstoff</td><td>14 u</td><td>7</td><td>7</td><td>7</td></tr>
 <tr><td>Fluor</td><td>19 u</td><td>9</td><td>9</td><td>10</td></tr>
 <tr><td>Aluminium</td><td>27 u</td><td>13</td><td>13</td><td>14</td></tr>
 <tr><td>Phosphor ³¹₁₅P</td><td>31 u</td><td>15</td><td>15</td><td>16</td></tr>
 <tr><td>Chlor</td><td>35 u</td><td>17</td><td>17</td><td>18</td></tr>
-<tr><td>Kalium</td><td>39 u</td><td>19</td><td>19</td><td>20</td></tr></table>
+<tr><td>Kalium</td><td>39 u</td><td>19</td><td>19</td><td>20</td></tr></table></div>
 <p><b>Isotope:</b> Atome mit gleich vielen <b>Protonen</b> (gleiche Ordnungszahl, also gleiches Element), aber unterschiedlich vielen <b>Neutronen</b> → verschiedene Massenzahlen. Beispiel: ¹²C, ¹³C, ¹⁴C.</p>
 
-<h2>4 · Grundwissen: Piktogramme, Laborgeräte, Fachraum</h2>
+<div class="panel lab ixonly" data-w="atom"></div>
+<div class="panel quiz ixonly" data-q="3" data-title="Atombau"></div>
+<h2 class=""><span class="tile"><i>4</i><em>Gw</em></span><span>Grundwissen: Piktogramme, Laborgeräte, Fachraum</span></h2>
 <p class="small">Dazu war kein Blatt in deiner Mappe – das hier ist der übliche Standardstoff. Gleich mit deinem Arbeitsblatt abgleichen!</p>
-<h3>GHS-Gefahrenpiktogramme (rote Raute, weißer Grund, schwarzes Symbol)</h3>
-<table><tr><th>Symbol</th><th>Bedeutung</th><th>Symbol</th><th>Bedeutung</th></tr>
+<h3 class="dot">GHS-Gefahrenpiktogramme (rote Raute, weißer Grund, schwarzes Symbol)</h3>
+<div class="tw"><table><tr><th>Symbol</th><th>Bedeutung</th><th>Symbol</th><th>Bedeutung</th></tr>
 <tr><td>Explodierende Bombe</td><td>explosiv</td><td>Totenkopf mit Knochen</td><td>akut giftig, tödlich</td></tr>
 <tr><td>Flamme</td><td>entzündbar</td><td>Ausrufezeichen</td><td>gesundheitsschädlich, reizend</td></tr>
 <tr><td>Flamme über Kreis</td><td>brandfördernd (oxidierend)</td><td>Person mit „Stern“ in der Brust</td><td>schwere Gesundheitsgefahr (z. B. krebserregend)</td></tr>
 <tr><td>Gasflasche</td><td>Gas unter Druck</td><td>Toter Baum und Fisch</td><td>umweltgefährlich</td></tr>
-<tr><td>Ätzwirkung (Tropfen auf Hand/Metall)</td><td>ätzend</td><td colspan="2">Signalwörter: <b>„Gefahr“</b> (stark) / <b>„Achtung“</b> (schwächer)</td></tr></table>
-<h3>Wichtige Laborgeräte</h3>
+<tr><td>Ätzwirkung (Tropfen auf Hand/Metall)</td><td>ätzend</td><td colspan="2">Signalwörter: <b>„Gefahr“</b> (stark) / <b>„Achtung“</b> (schwächer)</td></tr></table></div>
+<h3 class="dot">Wichtige Laborgeräte</h3>
 <p>Reagenzglas · Reagenzglashalter · Reagenzglasständer · Becherglas · Erlenmeyerkolben · Rundkolben · Messzylinder · Trichter · Porzellanschale/Abdampfschale · Uhrglas · Spatel · Pipette · Mörser mit Pistill · Stativ mit Klemme · Dreifuß mit Drahtnetz · Bunsenbrenner · Tiegelzange · Schutzbrille.</p>
 <p><b>Bunsenbrenner:</b> Luftzufuhr zu → gelbe, <b>leuchtende</b> Flamme (rußt, nicht so heiß). Luftzufuhr auf → bläuliche, <b>rauschende</b> Flamme (heißeste Flamme, heißeste Stelle knapp über dem inneren Kegel). Erst Feuerzeug/Streichholz an, dann Gas auf.</p>
-<h3>Verhalten im Fachraum</h3>
+<h3 class="dot">Verhalten im Fachraum</h3>
 <ul>
 <li>Schutzbrille tragen, lange Haare zusammenbinden, kein Essen und Trinken.</li>
 <li>Nichts probieren, nur zufächeln; Versuche nur nach Anweisung.</li>
@@ -312,7 +277,8 @@ audio{width:100%} img.mm{max-width:100%;border:1px solid #ddd;border-radius:8px}
 <li>Chemikalienreste nicht in den Ausguss, sondern in die vorgesehenen Behälter.</li>
 </ul>
 
-<h2>5 · Fehlercheck in deinen Heftnotizen</h2>
+<div class="panel quiz ixonly" data-q="4" data-title="Grundwissen: Piktogramme, Laborgeräte, Fachraum"></div>
+<h2 class="c2"><span class="tile"><i>5</i><em>Fc</em></span><span>Fehlercheck in deinen Heftnotizen</span></h2>
 <div class="box warn">
 <ul>
 <li><b>Kohlenstoff + Sauerstoff:</b> C<sup>IV</sup>O<sup>II</sup> → C<sub>2</sub>O<sub>4</sub> → gekürzt <b>CO<sub>2</sub></b> (im Heft sieht es nach „CO“ aus).</li>
@@ -322,7 +288,7 @@ audio{width:100%} img.mm{max-width:100%;border:1px solid #ddd;border-radius:8px}
 <li><b>„In einer Verbindung sind alle ___ ausgeglichen“</b> → richtig ist <b>Bindigkeiten</b>.</li>
 </ul></div>
 
-<h2>6 · Extra: im Heft, aber nicht auf der Stoffliste</h2>
+<h2 class="c3"><span class="tile"><i>6</i><em>Ex</em></span><span>Extra: im Heft, aber nicht auf der Stoffliste</span></h2>
 <p class="small">Wahrscheinlich nicht in der Schulaufgabe – aber falls doch, hier das Wichtigste in Kurzform.</p>
 <ul>
 <li><b>1.4 Teilchenmodell:</b> Alle Stoffe bestehen aus Teilchen; zwischen ihnen ist nichts (leerer Raum); Teilchen verschiedener Stoffe unterscheiden sich in Masse, Form, Größe; zwischen Teilchen wirken Anziehungskräfte; Teilchen sind ständig in Bewegung (je wärmer, desto schneller). Fest: geordnet, dicht, starke Anziehung. Flüssig: mittlerer Abstand, gegeneinander verschiebbar. Gasförmig: sehr großer Abstand, sehr schnell, ungeordnet, keine Anziehung.</li>
@@ -332,29 +298,23 @@ audio{width:100%} img.mm{max-width:100%;border:1px solid #ddd;border-radius:8px}
 <li><b>2.4 Salze:</b> aus Ionen (Kationen +, Anionen −), Ionengitter, hart und spröde, hohe Schmelztemperatur, leiten als Schmelze und gelöst. Verhältnisformel: Ladung Metall-Kation = Hauptgruppennummer, Nichtmetall-Anion = 8 − Hauptgruppennummer → Kreuzschema, z. B. (Al<sup>3+</sup>)<sub>2</sub>(O<sup>2−</sup>)<sub>3</sub> → Al<sub>2</sub>O<sub>3</sub>, MgF<sub>2</sub>, K<sub>2</sub>O, CaO, Ca<sub>3</sub>N<sub>2</sub>.</li>
 </ul>
 </section>
-<section class="tab" id="cards"><p>Tippe auf die Karte zum Umdrehen. „Kann ich“ nimmt sie aus dem Stapel, „Nochmal“ legt sie nach hinten.</p>
-<div class="flash" id="fc"><div class="inner"><div class="side fr"><div id="cardQ"></div><span class="hint">tippen = Antwort</span></div><div class="side bk"><div id="cardA"></div><span class="hint">tippen = Frage</span></div></div></div>
-<div id="stat"></div><div class="ctrl"><button class="r" id="no">Nochmal</button><button class="g" id="yes">Kann ich</button><button id="mix">Mischen</button><button id="reset">Neu starten</button></div></section>
-<section class="tab" id="pod"><h2>Podcast</h2>
-<h3 style="margin-top:0">Knallgas, Formeln und das leere Atom</h3><p class="small">NotebookLM-Podcast · ca. 2 Minuten</p><audio controls preload="metadata" style="width:100%"><source src="media/podcast.m4a" type="audio/mp4"><source src="media/podcast.mp3" type="audio/mpeg">Dein Browser kann die Audiodatei nicht abspielen – <a href="media/podcast.m4a">hier herunterladen</a>.</audio>
+<section class="tab" id="cards"><h2 class="plain">Karteikarten</h2><p class="lead">Tippe auf die Karte zum Umdrehen. „Kann ich“ nimmt sie aus dem Stapel, „Nochmal“ legt sie nach hinten. Dein Stand wird gespeichert.</p>
+<div class="flash" id="fc" tabindex="0" role="button" aria-label="Karte umdrehen"><div class="side fr"><div class="txt" id="cardQ"></div><span class="hint">tippen = Antwort</span></div><div class="side bk"><div class="txt" id="cardA"></div><span class="hint">tippen = Frage</span></div></div>
+<div id="stat"></div><div class="row center"><button class="btn red" type="button" id="no">Nochmal</button><button class="btn green" type="button" id="yes">Kann ich</button><button class="btn" type="button" id="mix">Mischen</button><button class="btn" type="button" id="reset">Neu starten</button></div></section>
+<section class="tab" id="trainer"></section>
+
+<section class="tab" id="pod"><h2 class="plain">Podcast</h2>
+<h3>Knallgas, Formeln und das leere Atom</h3><p class="small">NotebookLM-Podcast · ca. 2 Minuten</p><audio controls preload="metadata" style="width:100%"><source src="media/podcast.m4a" type="audio/mp4"><source src="media/podcast.mp3" type="audio/mpeg">Dein Browser kann die Audiodatei nicht abspielen – <a href="media/podcast.m4a">hier herunterladen</a>.</audio>
 <div class="ph" id="nop" style="display:none!important">Hier kommt der NotebookLM-Podcast hin (Datei <code>media/podcast.mp3</code>).</div></section>
-<section class="tab" id="mind"><h2>Mindmap</h2>
+<section class="tab" id="mind"><h2 class="plain">Mindmap</h2>
 <img class="mm" src="media/mindmap.png" alt="Mindmap aus NotebookLM" onerror="this.style.display='none';document.getElementById('nom').style.display='block'">
 <div class="ph" id="nom" style="display:none">Noch kein Bild der Mindmap da (Datei <code>media/mindmap.png</code>).</div>
 <p>Die interaktive Mindmap liegt in NotebookLM (Google-Login nötig).</p><p id="mmlink" style="display:none"><a class="btn" target="_blank" rel="noopener" href="">Mindmap in NotebookLM öffnen</a></p>
 <script>const MINDMAP_LINK="https://notebooklm.link.google/1q6VMjP0MzLx";if(MINDMAP_LINK){const p=document.getElementById('mmlink');p.style.display='block';p.querySelector('a').href=MINDMAP_LINK}</script></section>
-<section class="tab" id="dl"><h2>Zum Ausdrucken</h2><div class="dl">
+<section class="tab" id="dl"><h2 class="plain">Zum Ausdrucken</h2><div class="row">
 <a class="btn" href="pdf/Chemie8B_Zusammenfassung.pdf">Zusammenfassung (PDF)</a>
 <a class="btn" href="pdf/Karten_Faltversion_einseitig.pdf">Karteikarten – Faltversion, einseitig (PDF)</a>
 <a class="btn" href="pdf/Karten_1_Vorderseiten.pdf">Karteikarten – Vorderseiten (PDF)</a>
 <a class="btn" href="pdf/Karten_2_Rueckseiten.pdf">Karteikarten – Rückseiten (PDF)</a></div></section>
-<script>
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,section.tab').forEach(e=>e.classList.remove('on'));b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');scrollTo(0,0)});
-const SL=document.getElementById('showl');if(SL)SL.onclick=e=>{const l=document.getElementById('loes');const s=l.style.display!=='block';l.style.display=s?'block':'none';e.target.textContent=s?'Lösung verstecken':'Lösung anzeigen'};
-const C=[["Was ist Chemie?", "Die Naturwissenschaft, die sich mit <b>Stoffen</b>, ihren <b>Eigenschaften</b> und <b>Stoffänderungen</b> beschäftigt."], ["Physikalischer Vorgang vs. chemische Reaktion?", "Physikalisch: nur der <b>Zustand</b> ändert sich (z. B. Eis schmilzt).<br>Chemisch: es entstehen <b>neue Stoffe mit neuen Eigenschaften</b> (z. B. Holz verbrennt)."], ["Nenne die drei Aufgaben der Chemie.", "1. Analyse von Stoffen<br>2. Synthese (Herstellung) von Stoffen<br>3. Beschreiben von Energieumsätzen"], ["Wie riecht man im Chemieunterricht richtig?", "Nur „chemisch riechen“: mit der Hand vorsichtig <b>zufächeln</b>. Geschmacksproben sind <b>verboten</b>."], ["Welche Stoffeigenschaften erkennt man mit den Sinnen?", "Geruch, Klang, Oberfläche/Beschaffenheit/Verformbarkeit, Farbe, Aggregatzustand, Glanz."], ["Was sind Indikatoren?", "Farbstoffe, die in sauren, neutralen und alkalischen Lösungen <b>unterschiedliche Farben</b> annehmen."], ["Universalindikator: Farben?", "sauer → <b>rot</b> (Essigsäure)<br>neutral → <b>grün</b> (Wasser)<br>alkalisch → <b>blau</b> (Seifenlösung)"], ["Welche Stoffe sind magnetisierbar?", "<b>Eisen, Nickel, Cobalt</b> (Fe, Ni, Co)"], ["Leitet Wasser den elektrischen Strom?", "Leitungswasser: <b>ja</b>.<br>Destilliertes Wasser: <b>nein</b>."], ["Was passiert bei der Schmelz- bzw. Siedetemperatur?", "Schmelztemperatur: fest → flüssig<br>Siedetemperatur: flüssig → gasförmig"], ["Wovon hängt die Löslichkeit ab? Beispiel?", "Vom <b>Lösungsmittel</b>. Öl löst sich in Benzin, aber nicht in Wasser."], ["Glimmspanprobe: Wofür? Ergebnis?", "Nachweis von <b>Sauerstoff</b>: ein glimmender Holzspan <b>flammt auf</b>."], ["Knallgasprobe: Wofür? Ergebnis?", "Nachweis von <b>Wasserstoff</b>: Wasserstoff-Luft-Gemisch (Knallgas) an der Flamme → <b>„Plopp“</b>/Pfeifen."], ["Kalkwasserprobe: Wofür? Ergebnis?", "Nachweis von <b>Kohlenstoffdioxid</b>: klares Kalkwasser wird <b>trüb, milchig-weiß</b>."], ["Watesmo-Papier: Wofür? Ergebnis?", "Nachweis von <b>Wasser</b>: weißes Papier färbt sich <b>blau</b>."], ["Element – Definition + Beispiel", "Reinstoff, der sich <b>nicht</b> in andere Stoffe zerlegen lässt. Z. B. Wasserstoff, Gold."], ["Verbindung – Definition + Beispiel", "Reinstoff, der sich in die <b>Elemente zerlegen</b> lässt. Z. B. Wasser → Wasserstoff + Sauerstoff."], ["Regel für Elementsymbole?", "1 oder 2 Buchstaben, weltweit gleich; der erste groß, der <b>zweite immer klein</b> (Na, Cl)."], ["Metalle vs. Nichtmetalle (4 Unterschiede)", "Metalle: hohe Dichte, hohe Smp/Sdp, Glanz, leiten Wärme + Strom (≈ 80 % der Elemente).<br>Nichtmetalle: meist geringe Dichte, niedrige Smp/Sdp, kein Glanz, leiten meist nicht."], ["Was sind Halbmetalle?", "Elemente mit Eigenschaften von <b>Metallen und Nichtmetallen</b> (z. B. Silicium, Germanium)."], ["Wie bestimmt man den Aggregatzustand bei RT?", "Temperaturstrahl: RT < Smp → fest; Smp < RT < Sdp → flüssig; RT > Sdp → gasförmig."], ["Brom: Smp −7 °C, Sdp 59 °C. Zustand bei RT?", "<b>Flüssig</b>, denn RT (≈ 20 °C) liegt zwischen −7 °C und 59 °C."], ["PSE: Periode, Gruppe?", "Periode = <b>Zeile</b> (1–7), beginnt mit Alkalimetall, endet mit Edelgas.<br>Gruppe = <b>Spalte</b>, Elemente mit ähnlichen Eigenschaften."], ["Namen der Hauptgruppen I–VIII", "I Alkalimetalle · II Erdalkalimetalle · III Bor-Gruppe · IV Kohlenstoff-Gruppe · V Stickstoff-Gruppe · VI Chalkogene · VII Halogene · VIII Edelgase"], ["Was stehen im PSE-Kästchen von Kohlenstoff (12,0 / 6 / C)?", "12,0 = (relative) <b>Atommasse</b> in u<br>6 = <b>Ordnungszahl</b><br>C = <b>Elementsymbol</b>, darunter Elementname"], ["4 Eigenschaften der Metalle", "Wärmeleitfähigkeit, elektrische Leitfähigkeit, metallischer Glanz, mechanische Verformbarkeit."], ["Was ist ein Metallgitter?", "Metallatome ordnen sich im festen Zustand in großen <b>Atomverbänden</b> regelmäßig an. Zwischen ihnen wirken <b>ungerichtete</b> Anziehungskräfte (in alle Richtungen)."], ["Warum leiten Metalle Wärme?", "Die Atome schwingen auf ihren Gitterplätzen. Beim Erhitzen schwingen sie schneller, stoßen an Nachbarn und geben die Energie weiter."], ["Warum sind Metalle verformbar?", "Atomschichten werden aneinander <b>vorbeigeschoben</b>, halten aber wegen der <b>ungerichteten</b> Anziehungskräfte zusammen."], ["In welchen 3 Formen kommen Nichtmetalle vor?", "1. Atomverbände (Diamant)<br>2. Moleküle (Element- und Verbindungsmoleküle)<br>3. Einzelne Atome (Edelgase)"], ["Elementmolekül vs. Verbindungsmolekül", "Elementmolekül: aus <b>gleichen</b> Atomen (O₂, S₈, P₄).<br>Verbindungsmolekül: aus <b>verschiedenen</b> Atomen (H₂O, NH₃)."], ["Welche Elemente sind zweiatomig? (Merkwort)", "<b>HONClBrIF</b>: H₂, O₂, N₂, Cl₂, Br₂, I₂, F₂"], ["Warum liegen Edelgase einzeln (atomar) vor?", "Sie gehen <b>keine Verbindungen</b> ein (Bindigkeit 0)."], ["Was ist ein Index, was ein Koeffizient?", "Index (tiefgestellt): Anzahl gleicher Atome <b>im Molekül</b>.<br>Koeffizient (davor): Anzahl der <b>Moleküle</b>. Eine 1 schreibt man nie."], ["Was bedeutet 4 NH₃?", "4 Ammoniak-Moleküle, jedes aus 1 Stickstoffatom und 3 Wasserstoffatomen."], ["Kugelmodell-Farben?", "H weiß · C schwarz · N blau · O rot · S gelb · Cl grün"], ["Griechische Zahlwörter 1–6", "1 mono · 2 di · 3 tri · 4 tetra · 5 penta · 6 hexa"], ["Endungen: O, H, C, P, S, N an 2. Stelle?", "O → -oxid · H → -hydrid · C → -carbid · P → -phosphid · S → -sulfid · N → -nitrid"], ["Wichtige Ausnahme bei „mono“?", "„mono“ wird beim <b>ersten</b> Element <b>nie</b> geschrieben: CO = Kohlenstoffmonooxid."], ["Benenne: N₂O₅, SiC, H₂S", "Distickstoffpentaoxid · Siliciummonocarbid · Diwasserstoffmonosulfid"], ["Was gibt die Bindigkeit an?", "Wie viele <b>Wasserstoffatome</b> ein Atom binden oder ersetzen kann. H ist I-bindig, O ist II-bindig."], ["Bindigkeit in den Hauptgruppen I–VIII", "I – II – III – IV – III – II – I – 0<br>Nebengruppen: II (wenn nichts angegeben)"], ["Kreuzschema: Al + O", "Al<sup>III</sup> O<sup>II</sup> → über Kreuz → <b>Al₂O₃</b>"], ["Kreuzschema: C (IV) + O. Was nicht vergessen?", "C₂O₄ → <b>kürzen!</b> → <b>CO₂</b>"], ["Dalton-Modell: Wie sieht ein Atom aus?", "Eine <b>massive, unteilbare Kugel</b>. Alle Atome eines Elements sind gleich (Masse, Volumen)."], ["Daltons 5 Grundannahmen (Kurzform)", "1. Atome unteilbar<br>2. Atome eines Elements gleich<br>3. so viele Atomsorten wie Elemente<br>4. Atome werden weder erzeugt noch vernichtet<br>5. bei Reaktionen neu angeordnet in festem Zahlenverhältnis"], ["Rutherford-Versuch: Aufbau", "Radium (α-Quelle) im Bleiblock → positiv geladene α-Teilchen → dünne <b>Goldfolie</b> → ringförmiger <b>Leuchtschirm</b>."], ["Rutherford: Beobachtung + Erklärung", "Fast alle α-Teilchen gehen durch, wenige werden abgelenkt/zurückgeworfen.<br>→ Winziger, positiver, schwerer <b>Kern</b> + große, fast leere, negative <b>Hülle</b>."], ["Protonen, Neutronen, Elektronen: Ladung, Masse, Ort", "p⁺: +1, 1 u, Kern<br>n: 0, 1 u, Kern<br>e⁻: −1, ≈ 0 u, Hülle"], ["Ordnungszahl und Massenzahl?", "Ordnungszahl = Protonen = Elektronen.<br>Massenzahl = Protonen + Neutronen (Nukleonen)."], ["Wie viele p⁺, e⁻, n hat ³¹₁₅P?", "15 Protonen, 15 Elektronen, 31 − 15 = <b>16 Neutronen</b>"], ["Was sind Isotope?", "Atome mit gleicher Protonenzahl (gleiches Element), aber <b>unterschiedlicher Neutronenzahl</b> → verschiedene Massenzahlen. Z. B. ¹²C, ¹³C, ¹⁴C."], ["GHS-Piktogramme: Flamme / Flamme über Kreis / Totenkopf?", "Flamme: entzündbar · Flamme über Kreis: brandfördernd · Totenkopf: akut giftig"], ["GHS: Ätzwirkung / Ausrufezeichen / Bombe / Baum+Fisch?", "ätzend · gesundheitsschädlich/reizend · explosiv · umweltgefährlich"], ["Bunsenbrenner: leuchtende vs. rauschende Flamme", "Luftzufuhr zu: gelb, leuchtend, rußt, kühler.<br>Luftzufuhr offen: blau, rauschend, <b>am heißesten</b>."], ["5 Regeln im Chemie-Fachraum", "Schutzbrille, Haare zusammen, nicht essen/trinken, Reagenzglas max. 1/3 füllen und Öffnung nie auf Personen, Not-Aus/Feuerlöscher/Augendusche kennen."]];let deck=[],done=0;const fc=document.getElementById('fc');
-function start(){deck=C.map((c,i)=>i);done=0;show()}
-function show(){if(!deck.length){document.getElementById('cardQ').innerHTML='Fertig! Alle '+C.length+' Karten gekonnt.';document.getElementById('cardA').innerHTML='';document.getElementById('stat').textContent='';return}const c=C[deck[0]];const f=fc.classList.contains('flip');fc.classList.remove('flip');setTimeout(()=>{document.getElementById('cardQ').innerHTML=c[0];document.getElementById('cardA').innerHTML=c[1]},f?250:0);document.getElementById('stat').textContent='Noch '+deck.length+' Karten · gekonnt: '+done}
-fc.onclick=()=>fc.classList.toggle('flip');
-yes.onclick=()=>{if(deck.length){deck.shift();done++;show()}};no.onclick=()=>{if(deck.length){deck.push(deck.shift());show()}};
-mix.onclick=()=>{for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}show()};reset.onclick=start;start();
-</script><script src="interaktiv.js"></script></body></html>
+<section class="tab" id="sync"></section>
+<script src="app.js"></script></body></html>
