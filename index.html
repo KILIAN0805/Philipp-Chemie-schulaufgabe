@@ -351,4 +351,4 @@ function show(){if(!deck.length){document.getElementById('cardQ').innerHTML='Fer
 fc.onclick=()=>fc.classList.toggle('flip');
 yes.onclick=()=>{if(deck.length){deck.shift();done++;show()}};no.onclick=()=>{if(deck.length){deck.push(deck.shift());show()}};
 mix.onclick=()=>{for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}show()};reset.onclick=start;start();
-</script></body></html>
+</script><script src="interaktiv.js"></script></body></html>
