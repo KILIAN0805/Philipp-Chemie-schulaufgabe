@@ -273,3 +273,12 @@ img.mm{display:block;max-width:100%;height:auto}
 .mmwrap.dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
 .mmwrap.dragging *{cursor:grabbing}
 details.fold>.panel>p:first-child{margin-top:0}
+
+/* Spiel */
+.gstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.gstats div{border:1.5px solid var(--ink);border-radius:12px;background:#fff;padding:8px 10px;text-align:center}
+.gstats span{display:block;font-size:12.5px;color:var(--soft);font-weight:700}
+.gstats b{font:700 22px var(--serif)}
+.gcanvas{position:relative;margin:12px auto;width:fit-content;max-width:100%}
+.gcanvas canvas{display:block;border:1.5px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);touch-action:none;-webkit-user-select:none;user-select:none}
+.gover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(251,247,239,.75);border-radius:14px;padding:12px}

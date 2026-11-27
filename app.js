@@ -81,7 +81,7 @@ function renderQuiz(el){const key=el.dataset.q;const st=S.quiz[key]||{};el.inner
  const upd=()=>{const a=Object.keys(st).length,r=Object.keys(st).filter(k=>st[k]===Q[key][k][2]).length;sc.textContent=a?(r+' von '+a+' richtig ('+Q[key].length+' Fragen)'):(Q[key].length+' Fragen')};
  Q[key].forEach(([q,opts,ok,why],qi)=>{const w=document.createElement('div');w.className='qq';w.innerHTML='<p>'+q+'</p>';const fb=document.createElement('div');fb.className='fb';
   const mark=()=>{if(st[qi]==null)return;const bs=$$('.opt',w);bs[ok].classList.add('ok');if(st[qi]!==ok)bs[st[qi]].classList.add('no');fb.innerHTML=(st[qi]===ok?'✔ Richtig! ':'✘ Leider falsch. ')+why};
-  opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.type='button';b.innerHTML=o;b.onclick=()=>{if(st[qi]!=null)return;st[qi]=i;S.quiz[key]=st;save();mark();upd()};w.appendChild(b)});
+  opts.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.type='button';b.innerHTML=o;b.onclick=()=>{if(st[qi]!=null)return;st[qi]=i;S.quiz[key]=st;if(i===ok)earn(1);save();mark();upd()};w.appendChild(b)});
   w.appendChild(fb);el.appendChild(w);mark()});
  el.appendChild(sc);upd();
  const r=document.createElement('div');r.className='row';const rb=document.createElement('button');rb.className='btn';rb.type='button';rb.textContent='Quiz zurücksetzen';rb.onclick=()=>{delete S.quiz[key];save();renderQuiz(el)};r.appendChild(rb);el.appendChild(r)}
@@ -151,8 +151,8 @@ $$('.quiz').forEach(renderQuiz);
   'Knallgasprobe':{Sauerstoff:['Nichts Besonderes – kein Plopp.','#ddd',0],Wasserstoff:['„Plopp!“ – Knallgas verpufft.','#e2553f',1],Kohlenstoffdioxid:['Die Flamme erlischt, kein Plopp.','#ddd',0],Luft:['Nichts passiert.','#ddd',0]},
   'Kalkwasserprobe':{Sauerstoff:['Kalkwasser bleibt klar.','#e8f4fb',0],Wasserstoff:['Kalkwasser bleibt klar.','#e8f4fb',0],Kohlenstoffdioxid:['Kalkwasser wird milchig-trüb!','#f2f2f2',1],Luft:['Bleibt fast klar (Luft enthält nur sehr wenig CO₂).','#e8f4fb',0]}};
  const sel=(id,l)=>'<select id="'+id+'">'+l.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')+'</select>';
- el.innerHTML='<h4>Nachweis-Labor <small>Welches Gas ist im Reagenzglas – und welcher Test zeigt es? Probier alle Kombinationen.</small></h4><div class="row"><label>Gas: '+sel('ng',G)+'</label><label>Test: '+sel('nt',T)+'</label><button class="btn green" type="button" id="nr">Test durchführen</button></div><div class="row" style="align-items:center"><div class="tube"><i id="nc" style="background:#f3efe4"></i></div><p id="nx" style="font-weight:700;flex:1 1 200px">Wähle Gas und Test.</p></div>';
- $('#nr',el).onclick=()=>{const g=G[+$('#ng',el).value],t=T[+$('#nt',el).value],[txt,col,pos]=R[t][g];$('#nc',el).style.background=col;$('#nx',el).innerHTML=(pos?'<span style="color:var(--green)">Positiv: </span>':'<span style="color:var(--soft)">Negativ: </span>')+txt+(pos?'':' <span class="small">(Dieser Test weist '+({'Glimmspanprobe':'Sauerstoff','Knallgasprobe':'Wasserstoff','Kalkwasserprobe':'Kohlenstoffdioxid'})[t]+' nach.)</span>')}})();
+ el.innerHTML='<h4>Nachweis-Labor <small>Welches Gas ist im Reagenzglas – und welcher Test zeigt es? Probier alle Kombinationen.</small></h4><div class="row"><label>Gas: '+sel('nwg',G)+'</label><label>Test: '+sel('nwt',T)+'</label><button class="btn green" type="button" id="nwr">Test durchführen</button></div><div class="row" style="align-items:center"><div class="tube"><i id="nwc" style="background:#f3efe4"></i></div><p id="nwx" style="font-weight:700;flex:1 1 200px">Wähle Gas und Test.</p></div>';
+ $('#nwr',el).onclick=()=>{const g=G[+$('#nwg',el).value],t=T[+$('#nwt',el).value],[txt,col,pos]=R[t][g];$('#nwc',el).style.background=col;$('#nwx',el).innerHTML=(pos?'<span style="color:var(--green)">Positiv: </span>':'<span style="color:var(--soft)">Negativ: </span>')+txt+(pos?'':' <span class="small">(Dieser Test weist '+({'Glimmspanprobe':'Sauerstoff','Knallgasprobe':'Wasserstoff','Kalkwasserprobe':'Kohlenstoffdioxid'})[t]+' nach.)</span>')}})();
 
 /* ---------- Mini-Periodensystem ---------- */
 (function(){const el=$('[data-w=pse]');if(!el)return;
@@ -234,7 +234,7 @@ $$('.quiz').forEach(renderQuiz);
   const c=C[deck[0]];setTimeout(()=>{qEl.innerHTML=c[0];aEl.innerHTML=c[1]},f?250:0);stat.textContent=missMode?'Fehler-Modus · noch '+deck.length+' Karten':'Noch '+deck.length+' Karten · gekonnt: '+S.cards.done.length+' von '+C.length}
  fc.addEventListener('click',()=>fc.classList.toggle('flip'));
  fc.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();fc.classList.toggle('flip')}});
- $('#yes').onclick=()=>{if(!deck.length)return;const i=deck.shift();if(!S.cards.done.includes(i))S.cards.done.push(i);S.cards.miss=S.cards.miss.filter(x=>x!==i);if(missMode){const q=S.cards.queue;if(Array.isArray(q))S.cards.queue=q.filter(x=>x!==i)}store();show()};
+ $('#yes').onclick=()=>{if(!deck.length)return;const i=deck.shift();if(!S.cards.done.includes(i)){S.cards.done.push(i);earn(1)}S.cards.miss=S.cards.miss.filter(x=>x!==i);if(missMode){const q=S.cards.queue;if(Array.isArray(q))S.cards.queue=q.filter(x=>x!==i)}store();show()};
  $('#no').onclick=()=>{if(!deck.length)return;const i=deck[0];if(!S.cards.miss.includes(i))S.cards.miss.push(i);deck.push(deck.shift());store();show()};
  $('#mix').onclick=()=>{for(let i=deck.length-1;i>0;i--){const j=rnd(i+1);[deck[i],deck[j]]=[deck[j],deck[i]]}store();show()};
  $('#reset').onclick=()=>{missMode=false;S.cards.done=[];deck=C.map((c,i)=>i);store();show()};
@@ -284,7 +284,8 @@ function nextTask(){cur=pick();if(!cur){TR.innerHTML='<h2 class="plain">Geschaff
  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(answered)nextTask();else check()}});
  setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},30)}
 function check(){const inp=$('#ans'),v=inp.value;if(!v.trim())return;const D=SUBS[cur.s],[ok,sol]=D.c(cur,v),r=$('#res'),k=tKey(cur),l=S.tr.mist;
- if(firstTry&&mode!=='mist'){const c=catOf(cur.s).id,st=S.tr.stats[c]||(S.tr.stats[c]={ok:0,all:0});st.all++;if(ok)st.ok++}
+ if(firstTry&&mode!=='mist'){const c=catOf(cur.s).id,st=S.tr.stats[c]||(S.tr.stats[c]={ok:0,all:0});st.all++;if(ok){st.ok++;earn(1)}}
+ if(ok&&mode==='mist'&&firstTry)earn(2);
  const ix=l.findIndex(x=>x.k===k);
  if(ok){if(ix>=0)l.splice(ix,1);answered=true;r.className='res ok';r.innerHTML='✔ Richtig! Enter oder „Weiter“ für die nächste Aufgabe.';$('#nx').textContent='Weiter'}
  else{const e={k,a:v.trim().slice(0,80),t:Date.now()};if(ix>=0)l[ix]=e;else l.push(e);r.className='res no';r.innerHTML='✘ Nicht ganz. Richtig wäre: <b>'+sol+'</b>'}
@@ -296,6 +297,100 @@ function trList(){const l=S.tr.mist;
  $$('[data-j]',TR).forEach(b=>b.onclick=()=>{l.splice(+b.dataset.j,1);save();trList()});
  const c=$('#mclr');c.onclick=()=>{if(c.dataset.sure){S.tr.mist=[];save();trList()}else{c.dataset.sure=1;c.textContent='Wirklich alle löschen?';c.classList.add('red')}}}
 if(TR)trHome();
+
+/* ================= Spiel: Molekül-Fänger ================= */
+const GAME={UNLOCK:40,SEC:12,MAXB:600,START:180};
+function gameInit(){if(S.game&&typeof S.game==='object')return;
+ const q=Object.keys(S.quiz||{}).reduce((a,k)=>a+(Q[k]?Object.keys(S.quiz[k]).filter(i=>S.quiz[k][i]===Q[k][i][2]).length:0),0);
+ const t=Object.values((S.tr&&S.tr.stats)||{}).reduce((a,s)=>a+(s.ok||0),0);
+ const lp=q+t+((S.cards&&S.cards.done)||[]).length;S.game={lp,bank:0,unlocked:false,best:0,games:0};
+ if(lp>=GAME.UNLOCK){S.game.unlocked=true;S.game.bank=GAME.START}}
+gameInit();
+function toast(msg){const t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.classList.add('on'),30);setTimeout(()=>{t.classList.remove('on');setTimeout(()=>t.remove(),400)},2600)}
+function earn(n){const g=S.game;g.lp+=n;if(!g.unlocked&&g.lp>=GAME.UNLOCK){g.unlocked=true;g.bank=Math.min(GAME.MAXB,g.bank+GAME.START);toast('Spiel freigeschaltet! 3 Minuten Spielzeit warten auf dich.')}else if(g.unlocked){const before=g.bank;g.bank=Math.min(GAME.MAXB,g.bank+n*GAME.SEC);if(g.bank>before&&Math.floor(g.bank/60)>Math.floor(before/60))toast('Spielzeit: '+Math.floor(g.bank/60)+' Minuten angespart')}
+ if(window.gameRefresh)window.gameRefresh()}
+
+(function(){const sec=$('#game');if(!sec)return;
+ const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+ const ATOM={H:['#ffffff','#22303a'],O:['#e2553f','#fff'],C:['#22303a','#fff'],N:['#3d6fb6','#fff'],S:['#f4b740','#22303a'],Cl:['#2f9e73','#fff'],He:['#c9b8ef','#22303a'],Ne:['#c9b8ef','#22303a'],Ar:['#c9b8ef','#22303a']};
+ const MOL=[
+  ['H2O','Wasser',{H:2,O:1},1,'Nachweis mit Watesmo-Papier: wird blau.'],['O2','Sauerstoff',{O:2},1,'Nachweis: Glimmspan flammt auf.'],['H2','Wasserstoff',{H:2},1,'Knallgasprobe: Plopp!'],['HCl','Wasserstoffmonochlorid',{H:1,Cl:1},1,'Cl ist ein Halogen (VII. Hauptgruppe).'],
+  ['CO2','Kohlenstoffdioxid',{C:1,O:2},2,'Kalkwasser wird trüb.'],['N2','Stickstoff',{N:2},2,'Zweiatomig – Merkwort HONClBrIF.'],['Cl2','Chlor',{Cl:2},2,'Bei Raumtemperatur ein Gas.'],['H2S','Diwasserstoffmonosulfid',{H:2,S:1},2,'S ist II-bindig wie O.'],
+  ['NH3','Stickstofftrihydrid (Ammoniak)',{N:1,H:3},3,'N ist III-bindig.'],['CH4','Kohlenstofftetrahydrid (Methan)',{C:1,H:4},3,'C ist IV-bindig.'],['SO2','Schwefeldioxid',{S:1,O:2},3,'Name: „mono“ am Anfang fällt weg.'],
+  ['H2O2','Diwasserstoffdioxid',{H:2,O:2},4,'Di + di: 2 H und 2 O.'],['CCl4','Kohlenstofftetrachlorid',{C:1,Cl:4},4,'Kreuzschema: C IV, Cl I.'],['CS2','Kohlenstoffdisulfid',{C:1,S:2},4,'C₂S₄ gekürzt → CS₂.']];
+ const subF=f=>f.replace(/(\d)/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
+ let cv,ctx,W,H,dpr,run=null,raf=0;
+ window.gameRefresh=()=>{if(!run)lobby()};
+ function lobby(){const g=S.game;
+  if(!g.unlocked){const p=Math.min(100,100*g.lp/GAME.UNLOCK);
+   sec.innerHTML='<h2 class="plain">Spiel: Molekül-Fänger</h2><div class="panel"><h4>Noch gesperrt <small>Erst lernen, dann spielen.</small></h4><p>Sammle <b>'+GAME.UNLOCK+' Lernpunkte</b>, um das Spiel freizuschalten. Du hast <b>'+g.lp+'</b>.</p><div class="prog" style="height:16px"><i style="width:'+p+'%"></i></div><ul><li>Richtige Antwort im Trainer (erster Versuch): <b>+1</b></li><li>Karteikarte neu „Kann ich“: <b>+1</b></li><li>Richtige Antwort im Mini-Quiz: <b>+1</b></li><li>Fehler erfolgreich wiederholt: <b>+2</b></li></ul><div class="row"><button class="btn green" type="button" data-go="trainer">Zum Trainer</button><button class="btn" type="button" data-go="cards">Zu den Karteikarten</button></div></div>';
+  }else{
+   sec.innerHTML='<h2 class="plain">Spiel: Molekül-Fänger</h2><div class="panel"><h4>Bau Moleküle aus fallenden Atomen</h4><div class="gstats"><div><span>Spielzeit</span><b>'+fmt(g.bank)+'</b></div><div><span>Highscore</span><b>'+g.best+'</b></div><div><span>Lernpunkte</span><b>'+g.lp+'</b></div></div><ul><li>Fang mit dem Kolben genau die Atome, die das gesuchte Molekül braucht.</li><li>Falsches oder überzähliges Atom: <b>ein Herz weg</b>. Du hast 3 Herzen.</li><li>Edelgase (lila) reagieren nicht – fangen gibt +5.</li><li>★ Katalysator: alles wird kurz langsamer.</li><li>Steuern: Finger/Maus bewegen oder Pfeiltasten.</li></ul><p class="small">Neue Spielzeit: +'+GAME.SEC+' s pro Lernpunkt, höchstens '+GAME.MAXB/60+' Minuten angespart. Die Zeit läuft nur während des Spielens.</p><div class="row"><button class="btn green" type="button" id="gstart"'+(g.bank<5?' disabled':'')+'>'+(g.bank<5?'Keine Spielzeit – erst lernen':'Spielen')+'</button>'+(g.bank<5?'<button class="btn" type="button" data-go="trainer">Zum Trainer</button>':'')+'</div></div>'}
+  $$('[data-go]',sec).forEach(b=>b.onclick=()=>showTab(b.dataset.go));const st=$('#gstart',sec);if(st)st.onclick=start}
+ function size(){const w=Math.min(sec.clientWidth||360,520);W=w;H=Math.round(Math.min(window.innerHeight*0.68,w*1.35));dpr=window.devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
+ function pickMol(){const lv=run.level,pool=MOL.filter(m=>m[3]<=lv);let m;do{m=pool[rnd(pool.length)]}while(pool.length>1&&run.mol&&m[0]===run.mol[0]);run.mol=m;run.have={}}
+ function start(){if(S.game.bank<5)return;
+  sec.innerHTML='<div class="topline"><button class="btn" type="button" id="gquit">Beenden</button><span class="status" id="gtime"></span></div><div class="gcanvas"><canvas id="gcv" aria-label="Spielfeld"></canvas><div class="gover" id="gover" style="display:none"></div></div><p class="small" style="text-align:center">Kolben mit Finger/Maus bewegen oder Pfeiltasten benutzen.</p>';
+  cv=$('#gcv');ctx=cv.getContext('2d');size();
+  run={x:W/2,atoms:[],score:0,lives:3,level:1,made:0,combo:1,t0:performance.now(),last:performance.now(),spawn:0,slow:0,msg:null,keys:{},paused:false,acc:0};pickMol();
+  const move=e=>{const r=cv.getBoundingClientRect();run.x=Math.max(30,Math.min(W-30,e.clientX-r.left))};
+  cv.addEventListener('pointermove',move);cv.addEventListener('pointerdown',e=>{move(e);cv.setPointerCapture&&cv.setPointerCapture(e.pointerId)});cv.style.touchAction='none';
+  run.kd=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){run.keys[e.key]=true;e.preventDefault()}};run.ku=e=>{run.keys[e.key]=false};
+  window.addEventListener('keydown',run.kd);window.addEventListener('keyup',run.ku);
+  $('#gquit').onclick=()=>end('Beendet');S.game.games=(S.game.games||0)+1;save();raf=requestAnimationFrame(loop)}
+ function spawn(){const need=run.mol[2],r=Math.random();let sym;
+  if(r<0.05)sym='★';else if(r<0.17)sym=['He','Ne','Ar'][rnd(3)];
+  else if(r<0.72){const opts=Object.keys(need).filter(k=>(run.have[k]||0)<need[k]);sym=opts.length?opts[rnd(opts.length)]:Object.keys(need)[0]}
+  else{const all=['H','O','C','N','S','Cl'];sym=all[rnd(all.length)]}
+  const sp=(70+run.level*14+Math.random()*40);run.atoms.push({x:24+Math.random()*(W-48),y:-20,v:sp,s:sym,r:sym.length>1?19:17})}
+ function loop(now){if(!run)return;const dt=Math.min(.05,(now-run.last)/1000);run.last=now;
+  if(document.hidden||!$('#game.on')){run.last=now;raf=requestAnimationFrame(loop);return}
+  run.acc+=dt;if(run.acc>=1){const s=Math.floor(run.acc);run.acc-=s;S.game.bank=Math.max(0,S.game.bank-s);if(S.game.bank<=0){draw();return end('Zeit um')}}
+  if(run.keys.ArrowLeft)run.x=Math.max(30,run.x-380*dt);if(run.keys.ArrowRight)run.x=Math.min(W-30,run.x+380*dt);
+  const slowF=run.slow>0?0.45:1;if(run.slow>0)run.slow-=dt;
+  run.spawn-=dt;if(run.spawn<=0){spawn();run.spawn=Math.max(.42,1.15-run.level*0.12)*(run.slow>0?1.6:1)}
+  const fy=H-54;
+  for(const a of run.atoms){a.y+=a.v*dt*slowF;
+   if(!a.done&&a.y+a.r>=fy&&a.y-a.r<fy+20&&Math.abs(a.x-run.x)<40){a.done=true;catchA(a)}
+   if(a.y>H+30)a.done=true}
+  run.atoms=run.atoms.filter(a=>!a.done);if(run.msg&&now>run.msg.until)run.msg=null;
+  draw();if(run)raf=requestAnimationFrame(loop)}
+ function say(t,c,ms){run.msg={t,c,until:performance.now()+(ms||1300)}}
+ function catchA(a){const need=run.mol[2];
+  if(a.s==='★'){run.slow=5;say('Katalysator! Alles langsamer','#d9a21b');return}
+  if(['He','Ne','Ar'].includes(a.s)){run.score+=5;say(a.s+' ist ein Edelgas – reagiert nicht (+5)','#7a5fc0');return}
+  if((run.have[a.s]||0)<(need[a.s]||0)){run.have[a.s]=(run.have[a.s]||0)+1;run.score+=10;
+   if(Object.keys(need).every(k=>(run.have[k]||0)===need[k])){run.made++;const pts=100*run.combo;run.score+=pts;say(subF(run.mol[0])+' = '+run.mol[1]+' ✔  +'+pts+'  ·  '+run.mol[4],'#2f9e73',2400);run.combo=Math.min(5,run.combo+1);run.level=1+Math.floor(run.made/3);pickMol()}}
+  else{run.lives--;run.combo=1;say(need[a.s]?'Zu viel '+a.s+'! '+subF(run.mol[0])+' braucht nur '+need[a.s]+'.':a.s+' gehört nicht in '+subF(run.mol[0])+'!','#e2553f',1700);if(navigator.vibrate)navigator.vibrate(60);if(run.lives<=0){draw();end('Keine Herzen mehr')}}}
+ function draw(){const c=ctx;c.clearRect(0,0,W,H);c.fillStyle='#fffdf8';c.fillRect(0,0,W,H);
+  c.fillStyle='#e7dfcf';for(let x=11;x<W;x+=22)for(let y=11;y<H;y+=22){c.beginPath();c.arc(x,y,1,0,7);c.fill()}
+  if(run.slow>0){c.fillStyle='rgba(244,183,64,.10)';c.fillRect(0,0,W,H)}
+  // Ziel
+  const need=run.mol[2];c.fillStyle='#22303a';c.font='700 13px Nunito, sans-serif';c.textAlign='left';c.fillText('Baue:',12,24);
+  c.font='700 26px Fraunces, Georgia, serif';c.fillText(subF(run.mol[0]),56,28);let bx=12,by=40;
+  Object.keys(need).forEach(k=>{for(let i=0;i<need[k];i++){const got=i<(run.have[k]||0);c.beginPath();c.arc(bx+11,by+11,10,0,7);c.fillStyle=got?ATOM[k][0]:'#fff';c.fill();c.lineWidth=1.5;c.strokeStyle='#22303a';if(!got)c.setLineDash([3,3]);c.stroke();c.setLineDash([]);c.fillStyle=got?ATOM[k][1]:'#9aa7b0';c.font='800 9px Nunito, sans-serif';c.textAlign='center';c.fillText(k,bx+11,by+14);bx+=24}});
+  c.textAlign='right';c.fillStyle='#22303a';c.font='800 15px Nunito, sans-serif';c.fillText(run.score+' Pkt',W-12,24);
+  c.font='16px sans-serif';c.fillStyle='#e2553f';c.fillText('♥'.repeat(Math.max(0,run.lives))+'♡'.repeat(Math.max(0,3-run.lives)),W-12,46);
+  c.font='700 12px Nunito, sans-serif';c.fillStyle='#5d6b74';c.fillText('Stufe '+run.level+(run.combo>1?' · Combo ×'+run.combo:''),W-12,64);
+  $('#gtime')&&($('#gtime').textContent='Spielzeit übrig: '+fmt(S.game.bank));
+  // Atome
+  for(const a of run.atoms){c.beginPath();c.arc(a.x,a.y,a.r,0,7);if(a.s==='★'){c.fillStyle='#f4b740'}else c.fillStyle=ATOM[a.s][0];c.fill();c.lineWidth=1.8;c.strokeStyle='#22303a';c.stroke();
+   c.fillStyle=a.s==='★'?'#22303a':ATOM[a.s][1];c.font='800 '+(a.s.length>1?13:15)+'px Nunito, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(a.s,a.x,a.y+1);c.textBaseline='alphabetic'}
+  // Kolben
+  const x=run.x,fy=H-54;c.save();c.translate(x,fy);c.lineJoin='round';c.lineWidth=3;c.strokeStyle='#22303a';
+  c.beginPath();c.moveTo(-12,-6);c.lineTo(-12,10);c.lineTo(-34,44);c.quadraticCurveTo(-36,50,-28,50);c.lineTo(28,50);c.quadraticCurveTo(36,50,34,44);c.lineTo(12,10);c.lineTo(12,-6);
+  c.fillStyle='#fff';c.fill();c.save();c.clip();c.fillStyle=run.slow>0?'#f4b740':'#2f9e73';c.fillRect(-40,30,80,30);c.restore();c.stroke();
+  c.fillStyle='#e2553f';c.fillRect(-16,-10,32,7);c.strokeRect(-16,-10,32,7);c.restore();
+  // Nachricht
+  if(run.msg){c.font='800 14px Nunito, sans-serif';c.textAlign='center';const words=run.msg.t.split('  ·  ');let yy=H/2-20;words.forEach((w,i)=>{const lines=wrapC(w,W-40);lines.forEach(l=>{const tw=c.measureText(l).width;c.fillStyle='rgba(255,253,248,.92)';c.fillRect(W/2-tw/2-8,yy-16,tw+16,22);c.fillStyle=i?'#22303a':run.msg.c;c.fillText(l,W/2,yy);yy+=24})})}}
+ function wrapC(t,max){const out=[];let cur='';t.split(' ').forEach(w=>{const tr=(cur+' '+w).trim();if(ctx.measureText(tr).width>max&&cur){out.push(cur);cur=w}else cur=tr});if(cur)out.push(cur);return out}
+ function end(why){if(!run)return;cancelAnimationFrame(raf);window.removeEventListener('keydown',run.kd);window.removeEventListener('keyup',run.ku);
+  const sc=run.score,made=run.made,rec=sc>(S.game.best||0);if(rec)S.game.best=sc;const r=run;run=null;save();
+  const ov=$('#gover');if(ov){ov.style.display='flex';ov.innerHTML='<div class="panel" style="text-align:center;max-width:320px"><h4>'+why+'</h4><div class="big">'+sc+' Punkte</div><p>'+made+' Moleküle gebaut'+(rec?' · <b style="color:var(--green)">Neuer Highscore!</b>':'')+'</p><p class="small">Spielzeit übrig: '+fmt(S.game.bank)+'</p><div class="row center"><button class="btn green" type="button" id="gagain"'+(S.game.bank<5?' disabled':'')+'>Nochmal</button><button class="btn" type="button" id="glob">Zurück</button></div></div>';
+   $('#gagain').onclick=start;$('#glob').onclick=lobby}else lobby()}
+ lobby();
+ $$('nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.t!=='game'&&run)end('Pausiert – Spiel beendet')}));
+})();
 
 /* ================= Sync über Geräte (Firebase Realtime Database) ================= */
 const FB=(typeof FIREBASE_URL==='string'?FIREBASE_URL:'').replace(/\/+$/,'');
