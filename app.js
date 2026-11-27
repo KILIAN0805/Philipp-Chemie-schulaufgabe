@@ -130,6 +130,92 @@ $$('.quiz').forEach(renderQuiz);
  const upd=()=>{['p','n','e'].forEach(k=>$('#o'+k,el).textContent=v[k]);draw()};
  $$('[data-k]',el).forEach(b=>b.onclick=()=>{const k=b.dataset.k;v[k]=Math.min(lim[k][1],Math.max(lim[k][0],v[k]+ +b.dataset.d));upd()});upd()})();
 
+/* ================= Weitere Baukästen (Interaktiv-Modus) ================= */
+/* ---------- Physik oder Chemie? ---------- */
+(function(){const el=$('[data-w=sort]');if(!el)return;
+ const L=[['Eis schmilzt in der Sonne','P'],['Ein Streichholz brennt','C'],['Zucker löst sich in Tee','P'],['Ein Fahrrad rostet','C'],['Wasser verdampft','P'],['Ein Kuchen wird gebacken','C'],['Glas zerbricht','P'],['Magnesium verbrennt zu weißem Pulver','C'],['Butter wird in der Pfanne flüssig','P'],['Milch wird sauer','C']];
+ const st=()=>S.quiz.sort||(S.quiz.sort={});
+ function render(){const a=st();const done=Object.keys(a).length,ok=Object.keys(a).filter(k=>a[k]===L[k][1]).length;
+  el.innerHTML='<h4>Physik oder Chemie? <small>Entscheide bei jedem Vorgang: nur Zustand geändert (Physik) oder neuer Stoff (Chemie)?</small></h4>'+L.map(([t,s],i)=>{const v=a[i];return '<div class="sortrow"><span class="grow">'+t+(v?(' <b style="color:'+(v===s?'var(--green)':'var(--red)')+'">'+(v===s?'✔':'✘ → '+(s==='P'?'Physik':'Chemie'))+'</b>'):'')+'</span><span class="row" style="margin:0"><button class="btn'+(v==='P'?' dark':'')+'" type="button" data-i="'+i+'" data-v="P">Physik</button><button class="btn'+(v==='C'?' dark':'')+'" type="button" data-i="'+i+'" data-v="C">Chemie</button></span></div>'}).join('')+'<p class="small">'+(done?ok+' von '+done+' richtig':'')+'</p><div class="row"><button class="btn" type="button" id="sr">Nochmal von vorn</button></div>';
+  $$('[data-v]',el).forEach(b=>b.onclick=()=>{const a2=st();if(a2[b.dataset.i])return;a2[b.dataset.i]=b.dataset.v;save();render()});
+  $('#sr',el).onclick=()=>{S.quiz.sort={};save();render()}}
+ render()})();
+
+/* ---------- Nachweis-Labor ---------- */
+(function(){const el=$('[data-w=nachweis]');if(!el)return;
+ const G=['Sauerstoff','Wasserstoff','Kohlenstoffdioxid','Luft'],T=['Glimmspanprobe','Knallgasprobe','Kalkwasserprobe'];
+ const R={'Glimmspanprobe':{Sauerstoff:['Der glimmende Span flammt hell auf!','#f4b740',1],Wasserstoff:['Der Span geht aus (eventuell leiser Plopp).','#ddd',0],Kohlenstoffdioxid:['Der Span erlischt sofort.','#ddd',0],Luft:['Der Span glimmt nur weiter – kein Aufflammen.','#ddd',0]},
+  'Knallgasprobe':{Sauerstoff:['Nichts Besonderes – kein Plopp.','#ddd',0],Wasserstoff:['„Plopp!“ – Knallgas verpufft.','#e2553f',1],Kohlenstoffdioxid:['Die Flamme erlischt, kein Plopp.','#ddd',0],Luft:['Nichts passiert.','#ddd',0]},
+  'Kalkwasserprobe':{Sauerstoff:['Kalkwasser bleibt klar.','#e8f4fb',0],Wasserstoff:['Kalkwasser bleibt klar.','#e8f4fb',0],Kohlenstoffdioxid:['Kalkwasser wird milchig-trüb!','#f2f2f2',1],Luft:['Bleibt fast klar (Luft enthält nur sehr wenig CO₂).','#e8f4fb',0]}};
+ const sel=(id,l)=>'<select id="'+id+'">'+l.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')+'</select>';
+ el.innerHTML='<h4>Nachweis-Labor <small>Welches Gas ist im Reagenzglas – und welcher Test zeigt es? Probier alle Kombinationen.</small></h4><div class="row"><label>Gas: '+sel('ng',G)+'</label><label>Test: '+sel('nt',T)+'</label><button class="btn green" type="button" id="nr">Test durchführen</button></div><div class="row" style="align-items:center"><div class="tube"><i id="nc" style="background:#f3efe4"></i></div><p id="nx" style="font-weight:700;flex:1 1 200px">Wähle Gas und Test.</p></div>';
+ $('#nr',el).onclick=()=>{const g=G[+$('#ng',el).value],t=T[+$('#nt',el).value],[txt,col,pos]=R[t][g];$('#nc',el).style.background=col;$('#nx',el).innerHTML=(pos?'<span style="color:var(--green)">Positiv: </span>':'<span style="color:var(--soft)">Negativ: </span>')+txt+(pos?'':' <span class="small">(Dieser Test weist '+({'Glimmspanprobe':'Sauerstoff','Knallgasprobe':'Wasserstoff','Kalkwasserprobe':'Kohlenstoffdioxid'})[t]+' nach.)</span>')}})();
+
+/* ---------- Mini-Periodensystem ---------- */
+(function(){const el=$('[data-w=pse]');if(!el)return;
+ const Z={H:1,He:2,Li:3,Be:4,B:5,C:6,N:7,O:8,F:9,Ne:10,Na:11,Mg:12,Al:13,Si:14,P:15,S:16,Cl:17,Ar:18,K:19,Ca:20,Ga:31,Ge:32,As:33,Se:34,Br:35,Kr:36,Rb:37,Sr:38,In:49,Sn:50,Sb:51,Te:52,I:53,Xe:54,Cs:55,Ba:56,Tl:81,Pb:82,Bi:83,Po:84,At:85,Rn:86};
+ const M={H:1.0,He:4.0,Li:6.9,Be:9.0,B:10.8,C:12.0,N:14.0,O:16.0,F:19.0,Ne:20.2,Na:23.0,Mg:24.3,Al:27.0,Si:28.1,P:31.0,S:32.1,Cl:35.5,Ar:39.9,K:39.1,Ca:40.1,Ga:69.7,Ge:72.6,As:74.9,Se:79.0,Br:79.9,Kr:83.8,Rb:85.5,Sr:87.6,In:114.8,Sn:118.7,Sb:121.8,Te:127.6,I:126.9,Xe:131.3,Cs:132.9,Ba:137.3,Tl:204.4,Pb:207.2,Bi:209.0,Po:209,At:210,Rn:222};
+ const HM=['B','Si','Ge','As','Sb','Te','At'],NM=['H','He','C','N','O','F','Ne','P','S','Cl','Ar','Se','Br','Kr','I','Xe','Rn'],GAS=['H','He','N','O','F','Ne','Cl','Ar','Kr','Xe','Rn'],LIQ=['Br'];
+ const FAM=['','Alkalimetalle','Erdalkalimetalle','Bor-Gruppe','Kohlenstoff-Gruppe','Stickstoff-Gruppe','Chalkogene','Halogene','Edelgase'],BI2={1:1,2:2,3:3,4:4,5:3,6:2,7:1,8:0},R=['','I','II','III','IV','V','VI','VII','VIII'];
+ const typ=s=>HM.includes(s)?'h':NM.includes(s)?'n':'m';
+ let view='typ';
+ function cell(e){const s=e[0];const t=typ(s),st=GAS.includes(s)?'g':LIQ.includes(s)?'l':'s';const bg=view==='typ'?({m:'var(--t2)',h:'var(--t4)',n:'var(--t3)'})[t]:({s:'var(--t2)',l:'var(--t3)',g:'var(--t1)'})[st];
+  return '<button class="pc" type="button" data-s="'+s+'" style="grid-column:'+e[2]+';grid-row:'+e[3]+';background:'+bg+'"><i>'+Z[s]+'</i>'+s+'</button>'}
+ function render(){el.innerHTML='<h4>Mini-Periodensystem <small>Hauptgruppen I–VIII, Perioden 1–6. Tippe ein Element an.</small></h4><div class="row"><button class="btn'+(view==='typ'?' dark':'')+'" type="button" data-v="typ">Metall / Nichtmetall</button><button class="btn'+(view==='rt'?' dark':'')+'" type="button" data-v="rt">Zustand bei RT</button></div><div class="pse">'+E.map(cell).join('')+'</div><p class="small">'+(view==='typ'?'Blau = Metall · Gelb = Halbmetall · Grün = Nichtmetall':'Blau = fest · Grün = flüssig · Rot = gasförmig (bei ca. 20 °C)')+'</p><div id="pi" class="box tip" style="display:none"></div>';
+  $$('[data-v]',el).forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
+  $$('.pc',el).forEach(b=>b.onclick=()=>{const e=E.find(x=>x[0]===b.dataset.s),s=e[0];const pi=$('#pi',el);pi.style.display='block';
+   pi.innerHTML='<div class="big" style="font-size:28px">'+s+' · '+e[1]+'</div>Ordnungszahl <b>'+Z[s]+'</b> · Atommasse <b>'+String(M[s]).replace('.',',')+' u</b><br>'+R[e[2]]+'. Hauptgruppe ('+FAM[e[2]]+'), '+e[3]+'. Periode<br>'+({m:'Metall',h:'Halbmetall',n:'Nichtmetall'})[typ(s)]+' · bei RT '+(GAS.includes(s)?'gasförmig':LIQ.includes(s)?'flüssig':'fest')+' · Bindigkeit '+BI2[e[2]]+'<br><span class="small">'+Z[s]+' Protonen und '+Z[s]+' Elektronen</span>';
+   pi.scrollIntoView({block:'nearest',behavior:'smooth'})})}
+ render()})();
+
+/* ---------- Metallgitter ---------- */
+(function(){const el=$('[data-w=gitter]');if(!el)return;
+ let atoms='';for(let r=0;r<4;r++)for(let c=0;c<7;c++)atoms+='<circle class="at r'+r+'" cx="'+(30+c*36)+'" cy="'+(30+r*34)+'" r="16"/>';
+ el.innerHTML='<h4>Metallgitter <small>Was passiert im Metall beim Hämmern und beim Erhitzen?</small></h4><svg viewBox="0 0 300 150" class="gitter" width="300" height="150"><g class="top">'+atoms.split('</circle>').join('')+'</g></svg><div class="row"><button class="btn" type="button" id="gh">Hämmern</button><button class="btn red" type="button" id="gw">Erhitzen</button></div><p id="gx">Die Metallatome sitzen regelmäßig im Metallgitter und ziehen sich in alle Richtungen an (ungerichtet).</p>';
+ const svg=$('svg',el);
+ $('#gh',el).onclick=()=>{svg.classList.toggle('shift');$('#gx',el).innerHTML=svg.classList.contains('shift')?'<b>Gehämmert:</b> Die oberen Atomschichten sind verschoben – aber sie halten weiter zusammen, weil die Anziehung in alle Richtungen wirkt. Das Metall verformt sich, statt zu brechen.':'Zurück in der Ausgangslage.'};
+ $('#gw',el).onclick=()=>{svg.classList.toggle('hot');$('#gw',el).textContent=svg.classList.contains('hot')?'Abkühlen':'Erhitzen';$('#gx',el).innerHTML=svg.classList.contains('hot')?'<b>Erhitzt:</b> Die Atome schwingen stärker auf ihren Plätzen, stoßen an ihre Nachbarn und geben die Energie weiter – so leitet Metall Wärme.':'Abgekühlt: Die Atome schwingen wieder ruhig.'}})();
+
+/* ---------- Formel-Entschlüssler ---------- */
+(function(){const el=$('[data-w=formel]');if(!el)return;
+ const COL={H:'#ffffff',C:'#22303a',N:'#3d6fb6',O:'#e2553f',S:'#f4b740',Cl:'#2f9e73',F:'#9fd88a',Br:'#8b3a2e',I:'#6b3fa0',P:'#f08c3a'};
+ const NAMES={H:'Wasserstoff',C:'Kohlenstoff',N:'Stickstoff',O:'Sauerstoff',S:'Schwefel',Cl:'Chlor',F:'Fluor',Br:'Brom',I:'Iod',P:'Phosphor',Si:'Silicium',B:'Bor',Al:'Aluminium',Mg:'Magnesium',Na:'Natrium',K:'Kalium',Ca:'Calcium',Li:'Lithium',Fe:'Eisen',Cu:'Kupfer',Zn:'Zink'};
+ el.innerHTML='<h4>Formel-Entschlüssler <small>Tippe eine Formel ein, z. B. 3 H2O, 2 CO2 oder 4 NH3.</small></h4><div class="row"><input class="inp" id="fi" value="3 H2O" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1 1 180px"><button class="btn green" type="button" id="fb">Zeigen</button></div><div class="row"><button class="btn" type="button" data-f="2 SO2">2 SO₂</button><button class="btn" type="button" data-f="4 NH3">4 NH₃</button><button class="btn" type="button" data-f="2 CCl4">2 CCl₄</button><button class="btn" type="button" data-f="S8">S₈</button></div><div id="fo"></div>';
+ function go(){const v=$('#fi',el).value.trim(),m=v.match(/^(\d*)\s*((?:[A-Z][a-z]?\d*)+)$/);const fo=$('#fo',el);
+  if(!m){fo.innerHTML='<p class="small" style="color:var(--red)">Das kann ich nicht lesen. Schreib z. B. „3 H2O“ (Großbuchstaben beachten).</p>';return}
+  const k=+(m[1]||1),parts=[...m[2].matchAll(/([A-Z][a-z]?)(\d*)/g)].map(x=>[x[1],+(x[2]||1)]);
+  if(parts.some(p=>!NAMES[p[0]])){fo.innerHTML='<p class="small" style="color:var(--red)">Unbekanntes Elementsymbol: '+parts.filter(p=>!NAMES[p[0]]).map(p=>p[0]).join(', ')+'</p>';return}
+  if(k>8||parts.reduce((a,p)=>a+p[1],0)>12){fo.innerHTML='<p class="small">Das ist zu groß zum Zeichnen – nimm höchstens 8 Moleküle.</p>';return}
+  let mol='';for(let i=0;i<k;i++){mol+='<span class="mol">'+parts.map(([s,n])=>('<span class="ball" style="background:'+(COL[s]||'#b9b2a4')+';color:'+(['C','Br','I','N'].includes(s)?'#fff':'#22303a')+'">'+s+'</span>').repeat(n)).join('')+'</span>'}
+  const f=parts.map(([s,n])=>s+(n>1?'<sub>'+n+'</sub>':'')).join('');
+  fo.innerHTML='<div class="mols">'+mol+'</div><p><b>Koeffizient '+k+'</b> → '+k+' '+(k===1?'Molekül':'Moleküle')+' '+f+'.<br>Jedes Molekül: '+parts.map(([s,n])=>'<b>'+n+'</b> '+NAMES[s]+'-Atom'+(n>1?'e':'')+' (Index '+(n>1?n:'1 – wird nicht geschrieben')+')').join(', ')+'.<br>Insgesamt: '+parts.map(([s,n])=>'<b>'+n*k+'</b> '+s).join(' + ')+' = '+parts.reduce((a,p)=>a+p[1]*k,0)+' Atome.</p>'}
+ $('#fb',el).onclick=go;$('#fi',el).onkeydown=e=>{if(e.key==='Enter')go()};$$('[data-f]',el).forEach(b=>b.onclick=()=>{$('#fi',el).value=b.dataset.f;go()});go()})();
+
+/* ---------- Rutherford-Streuversuch ---------- */
+(function(){const el=$('[data-w=ruth]');if(!el)return;
+ el.innerHTML='<h4>Streuversuch selbst machen <small>Schieß α-Teilchen auf die Goldfolie und zähl mit, was passiert.</small></h4><svg viewBox="0 0 320 170" width="320" height="170" class="ruth"><rect x="0" y="0" width="320" height="170" rx="10" fill="#fff"/><rect x="6" y="70" width="34" height="30" rx="4" fill="#9aa7b0"/><text x="23" y="114" text-anchor="middle" font-size="9" fill="#5d6b74">Quelle</text><rect x="178" y="12" width="8" height="146" fill="#f4d58d"/><text x="182" y="168" text-anchor="middle" font-size="9" fill="#5d6b74">Goldfolie</text><g id="rn"></g><g id="rp"></g></svg><div class="row"><button class="btn" type="button" id="r1">1 Teilchen</button><button class="btn green" type="button" id="r50">50 Teilchen</button><button class="btn" type="button" id="r0">Zurücksetzen</button></div><p id="rc" style="font-weight:700"></p><p class="small" id="rx"></p>';
+ const NS='http://www.w3.org/2000/svg',rp=$('#rp',el),rn=$('#rn',el);for(let y=20;y<160;y+=14){const c=document.createElementNS(NS,'circle');c.setAttribute('cx',182);c.setAttribute('cy',y);c.setAttribute('r',1.6);c.setAttribute('fill','#e2553f');rn.appendChild(c)}
+ let n={d:0,a:0,z:0};const cnt=()=>{$('#rc',el).textContent='Durchgeflogen: '+n.d+' · abgelenkt: '+n.a+' · zurückgeprallt: '+n.z;const t=n.d+n.a+n.z;$('#rx',el).textContent=t>=30?'Fast alle fliegen durch → das Atom ist fast leer. Die seltenen Abpraller treffen den winzigen, positiven Kern.':''};
+ function shoot(){const y0=85,yt=20+Math.random()*130,r=Math.random();const kind=r<0.012?'z':r<0.06?'a':'d';n[kind]++;cnt();
+  const p=document.createElementNS(NS,'circle');p.setAttribute('r',3);p.setAttribute('fill',kind==='d'?'#3d6fb6':'#e2553f');rp.appendChild(p);
+  const ang=kind==='d'?0:(kind==='a'?(Math.random()<.5?-1:1)*(0.4+Math.random()*0.7):Math.PI-(Math.random()-.5)*0.8);let t=0;const T=60;
+  function step(){t++;let x,y;if(t<=T/2){const f=t/(T/2);x=40+f*142;y=y0+(yt-y0)*f}else{const f=(t-T/2)/(T/2);x=182+Math.cos(ang)*f*150;y=yt+Math.sin(ang)*f*150}
+   p.setAttribute('cx',x);p.setAttribute('cy',y);if(t<T)requestAnimationFrame(step);else setTimeout(()=>p.remove(),150)}requestAnimationFrame(step)}
+ $('#r1',el).onclick=shoot;$('#r50',el).onclick=()=>{for(let i=0;i<50;i++)setTimeout(shoot,i*45)};$('#r0',el).onclick=()=>{n={d:0,a:0,z:0};cnt()};cnt()})();
+
+/* ---------- Piktogramm-Karten ---------- */
+(function(){const el=$('[data-w=ghs]');if(!el)return;
+ const D='<rect x="14" y="14" width="52" height="52" transform="rotate(45 40 40)" fill="#fff" stroke="#d00" stroke-width="5"/>';
+ const P=[['Flamme','entzündbar','<path d="M40,18 C53,33 51,44 47,51 C51,42 45,36 43,32 C43,40 36,44 36,51 C31,44 29,35 40,18 Z" fill="#000"/><rect x="26" y="54" width="28" height="4" fill="#000"/>'],
+  ['Flamme über Kreis','brandfördernd (oxidierend)','<circle cx="40" cy="50" r="8" fill="none" stroke="#000" stroke-width="4"/><path d="M40,18 C49,28 48,36 45,41 C47,35 43,31 42,28 C42,34 37,37 37,41 C33,35 32,29 40,18 Z" fill="#000"/><rect x="26" y="60" width="28" height="3" fill="#000"/>'],
+  ['Totenkopf','akut giftig','<line x1="26" y1="56" x2="54" y2="44" stroke="#000" stroke-width="4"/><line x1="26" y1="44" x2="54" y2="56" stroke="#000" stroke-width="4"/><circle cx="40" cy="33" r="11" fill="#000"/><circle cx="36" cy="32" r="3" fill="#fff"/><circle cx="44" cy="32" r="3" fill="#fff"/>'],
+  ['Ausrufezeichen','gesundheitsschädlich / reizend','<rect x="36" y="20" width="8" height="26" rx="2" fill="#000"/><circle cx="40" cy="55" r="5" fill="#000"/>'],
+  ['Explodierende Bombe','explosiv','<circle cx="40" cy="45" r="11" fill="#000"/><path d="M40 20 L42 30 M28 24 L33 33 M52 24 L47 33 M22 36 L30 39 M58 36 L50 39" stroke="#000" stroke-width="3"/>'],
+  ['Ätzwirkung','ätzend','<path d="M27 24 L31 24 L31 34 M47 24 L51 24 L51 34" stroke="#000" stroke-width="3" fill="none"/><circle cx="31" cy="40" r="2.5" fill="#000"/><circle cx="51" cy="40" r="2.5" fill="#000"/><rect x="22" y="50" width="16" height="6" fill="#000"/><path d="M44 56 L58 56 L58 50 L50 47 Z" fill="#000"/>'],
+  ['Baum und Fisch','umweltgefährlich','<path d="M28 52 L28 32 M28 38 L22 30 M28 36 L34 28" stroke="#000" stroke-width="3" fill="none"/><path d="M38 55 Q48 47 56 55 Q48 61 38 55 Z M56 55 L60 51 L60 59 Z" fill="#000"/>']];
+ el.innerHTML='<h4>Piktogramm-Karten <small>Was bedeutet das Zeichen? Erst überlegen, dann antippen.</small></h4><div class="ghs">'+P.map((p,i)=>'<button class="gc" type="button" data-i="'+i+'"><svg viewBox="0 0 80 80" width="74" height="74">'+D+p[2]+'</svg><span class="gn">'+p[0]+'</span><span class="gm">'+p[1]+'</span></button>').join('')+'</div>';
+ $$('.gc',el).forEach(b=>b.onclick=()=>b.classList.toggle('open'))})();
+
 /* ================= Karteikarten ================= */
 (function(){const fc=$('#fc');if(!fc)return;const qEl=$('#cardQ'),aEl=$('#cardA'),stat=$('#stat'),bar=$('#cmode'),box=$('#cmiss');
  let missMode=false;

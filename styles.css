@@ -194,3 +194,36 @@ img.mm{max-width:100%;border:1.5px solid var(--ink);border-radius:12px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 #tscore td:last-child{white-space:nowrap}
+
+/* Schalter: Kugel exakt mittig */
+.switch .knob::after{box-sizing:border-box;width:20px;height:20px;top:50%;left:3px;transform:translateY(-50%)}
+.switch[aria-pressed="true"] .knob::after{left:calc(100% - 23px)}
+
+/* Physik oder Chemie */
+.sortrow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}
+.sortrow .grow{flex:1 1 200px}
+/* Mini-PSE */
+.pse{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:12px 0;max-width:520px}
+.pc{position:relative;aspect-ratio:1;border:1.5px solid var(--ink);border-radius:7px;font:700 clamp(12px,3.6vw,17px)/1 var(--serif);padding:10px 0 0;cursor:pointer;min-width:0}
+.pc i{position:absolute;top:3px;left:4px;font:800 clamp(7px,1.9vw,10px) var(--sans);font-style:normal}
+.pc:active{transform:translate(1px,1px)}
+/* Metallgitter */
+.gitter .at{fill:#c9cfd4;stroke:var(--ink);stroke-width:1.2;transition:transform .6s}
+.gitter.shift .r0,.gitter.shift .r1{transform:translateX(36px)}
+.gitter.hot .at{fill:#f6b8a8;animation:jig .18s infinite alternate}
+.gitter.hot .at:nth-child(3n){animation-duration:.14s}.gitter.hot .at:nth-child(2n){animation-direction:alternate-reverse}
+.gitter.hot.shift .r0,.gitter.hot.shift .r1{animation:none}
+@keyframes jig{from{transform:translate(-1.5px,1px)}to{transform:translate(1.5px,-1px)}}
+/* Formel-Entschlüssler */
+.mols{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}
+.mol{display:inline-flex;flex-wrap:wrap;gap:2px;padding:6px;border:1.5px dashed var(--line);border-radius:12px;background:#fff}
+.ball{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:inline-flex;align-items:center;justify-content:center;font:800 11px var(--sans)}
+/* Rutherford */
+.ruth{border:1.5px solid var(--ink);border-radius:10px;display:block;margin:8px 0}
+/* Piktogramm-Karten */
+.ghs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:10px 0}
+.gc{background:#fff;border:1.5px solid var(--ink);border-radius:12px;box-shadow:2px 2px 0 var(--ink);padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;text-align:center;min-height:150px}
+.gc .gn{font-size:13px;color:var(--soft);font-weight:700}
+.gc .gm{display:none;font-weight:800;color:var(--green)}
+.gc.open{background:var(--t3)}.gc.open .gm{display:block}
+.gc.open svg{width:48px;height:48px}

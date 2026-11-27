@@ -4,7 +4,7 @@
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#fbf7ef"><meta name="apple-mobile-web-app-title" content="Chemie 8B">
 <link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css"></head><body>
+<link rel="stylesheet" href="styles.css?v=642406a9"></head><body>
 <header><div class="brand"><img src="icons/icon-180.png" alt=""><h1>Chemie 8B<small>Lernseite zur 1. Schulaufgabe</small></h1></div><nav><button type="button" data-t="sum" class="on">Zusammenfassung</button><button type="button" data-t="cards">Karteikarten</button><button type="button" data-t="trainer">Trainer</button><button type="button" data-t="pod">Podcast</button><button type="button" data-t="mind">Mindmap</button><button type="button" data-t="dl">Downloads</button><button type="button" data-t="sync">Speicherstand</button></nav></header>
 <section class="tab on" id="sum"><div class="ixbar"><button class="switch" type="button" id="ixsw" aria-pressed="false"><span class="knob"></span><span>Interaktiv-Modus: <span id="ixstate">aus</span></span></button><span class="ixinfo">Lückentext, Mini-Quizze und Baukästen zum Ausprobieren</span>
 <div class="gapbar"><div class="prog"><i id="gp"></i></div><span id="gt" class="small"></span><button class="btn" type="button" id="gopen">Alle aufdecken</button><button class="btn" type="button" id="gclose">Neu verdecken</button></div></div>
@@ -19,6 +19,7 @@
 </table></div>
 <p><b>Aufgaben der Chemie:</b> Analyse (Untersuchung) von Stoffen · Synthese (Herstellung) von Stoffen · Beschreiben von Energieumsätzen.</p>
 
+<div class="panel lab ixonly" data-w="sort"></div>
 <div class="panel quiz ixonly" data-q="0" data-title="Was ist Chemie?"></div>
 <h2 class="c2"><span class="tile"><i>1</i><em>Se</em></span><span>Stofferkennung</span></h2>
 <h3 class="dot">1.1 Stofferkennung mit den Sinnesorganen</h3>
@@ -50,6 +51,7 @@
 </table></div>
 <div class="box tip"><b>Prüfungs-Tipp:</b> Immer drei Dinge nennen: Name des Nachweises · was man macht · was man beobachtet.</div>
 
+<div class="panel lab ixonly" data-w="nachweis"></div>
 <div class="panel quiz ixonly" data-q="1" data-title="Stofferkennung"></div>
 <h2 class="c3"><span class="tile"><i>2</i><em>Am</em></span><span>Aufbau der Materie</span></h2>
 <h3 class="dot">2.1 Das stoffbezogene Ordnungssystem</h3>
@@ -125,6 +127,7 @@
 </svg><div class="cap">Was im PSE-Kästchen steht</div></div></div>
 <p class="small">Beispiele aus deinen Übungen: Halogen, das bei RT flüssig ist = Brom · III. HG, 3. Periode = Aluminium · III. HG, 4. P. = Gallium (fest) · VII. HG, 1. P. = gibt es nicht! · I. HG, 6. P. = Caesium (fest) · II. HG, 3. P. = Magnesium (fest) · I. HG, 1. P. = Wasserstoff (gasförmig) · V. HG, 5. P. = Antimon (fest) · VII. HG, 3. P. = Chlor (gasförmig).</p>
 
+<div class="panel lab ixonly" data-w="pse"></div>
 <h3 class="dot">2.2 Metalle</h3>
 <p><b>Eigenschaften:</b> 1. Wärmeleitfähigkeit · 2. elektrische Leitfähigkeit · 3. metallischer Glanz · 4. mechanische Verformbarkeit.</p>
 <p><b>Versuch Wärmeleitfähigkeit:</b> Wachstropfen auf ein Metallblech, Blech an einem Ende mit Teelicht erhitzen. Beobachtung: Das Wachs schmilzt nach und nach. Erklärung: Metalle sind gute Wärmeleiter.</p>
@@ -135,6 +138,7 @@
 <tr><td>Verformbarkeit</td><td>Beim Biegen/Hämmern werden Atomschichten aneinander vorbeigeschoben. Wegen der ungerichteten Anziehungskräfte halten sie trotzdem zusammen → Metall bricht nicht.</td></tr>
 </table></div>
 
+<div class="panel lab ixonly" data-w="gitter"></div>
 <h3 class="dot">2.3 Nichtmetalle</h3>
 <div class="fig">
 <svg width="660" height="150" viewBox="0 0 660 150" font-family="DejaVu Sans" font-size="10.5">
@@ -160,6 +164,7 @@
 </table></div>
 <p class="small">Farben im Kugelmodell: Wasserstoff weiß · Kohlenstoff schwarz · Stickstoff blau · Sauerstoff rot · Schwefel gelb · Chlor grün.</p>
 
+<div class="panel lab ixonly" data-w="formel"></div>
 <h3 class="dot">2.3.3 Benennung binärer Verbindungen</h3>
 <p><b>Name des 1. Elements + Name des 2. Elements + Endung „-id“</b>, davor griechische Zahlwörter:</p>
 <div class="tw"><table><tr><td>1 = mono</td><td>2 = di</td><td>3 = tri</td><td>4 = tetra</td><td>5 = penta</td><td>6 = hexa</td></tr></table></div>
@@ -254,6 +259,7 @@
 <tr><td>Kalium</td><td>39 u</td><td>19</td><td>19</td><td>20</td></tr></table></div>
 <p><b>Isotope:</b> Atome mit gleich vielen <b>Protonen</b> (gleiche Ordnungszahl, also gleiches Element), aber unterschiedlich vielen <b>Neutronen</b> → verschiedene Massenzahlen. Beispiel: ¹²C, ¹³C, ¹⁴C.</p>
 
+<div class="panel lab ixonly" data-w="ruth"></div>
 <div class="panel lab ixonly" data-w="atom"></div>
 <div class="panel quiz ixonly" data-q="3" data-title="Atombau"></div>
 <h2 class=""><span class="tile"><i>4</i><em>Gw</em></span><span>Grundwissen: Piktogramme, Laborgeräte, Fachraum</span></h2>
@@ -265,6 +271,7 @@
 <tr><td>Flamme über Kreis</td><td>brandfördernd (oxidierend)</td><td>Person mit „Stern“ in der Brust</td><td>schwere Gesundheitsgefahr (z. B. krebserregend)</td></tr>
 <tr><td>Gasflasche</td><td>Gas unter Druck</td><td>Toter Baum und Fisch</td><td>umweltgefährlich</td></tr>
 <tr><td>Ätzwirkung (Tropfen auf Hand/Metall)</td><td>ätzend</td><td colspan="2">Signalwörter: <b>„Gefahr“</b> (stark) / <b>„Achtung“</b> (schwächer)</td></tr></table></div>
+<div class="panel lab ixonly" data-w="ghs"></div>
 <h3 class="dot">Wichtige Laborgeräte</h3>
 <p>Reagenzglas · Reagenzglashalter · Reagenzglasständer · Becherglas · Erlenmeyerkolben · Rundkolben · Messzylinder · Trichter · Porzellanschale/Abdampfschale · Uhrglas · Spatel · Pipette · Mörser mit Pistill · Stativ mit Klemme · Dreifuß mit Drahtnetz · Bunsenbrenner · Tiegelzange · Schutzbrille.</p>
 <p><b>Bunsenbrenner:</b> Luftzufuhr zu → gelbe, <b>leuchtende</b> Flamme (rußt, nicht so heiß). Luftzufuhr auf → bläuliche, <b>rauschende</b> Flamme (heißeste Flamme, heißeste Stelle knapp über dem inneren Kegel). Erst Feuerzeug/Streichholz an, dann Gas auf.</p>
@@ -320,4 +327,4 @@
 <a class="btn" href="pdf/Karten_1_Vorderseiten.pdf">Karteikarten – Vorderseiten (PDF)</a>
 <a class="btn" href="pdf/Karten_2_Rueckseiten.pdf">Karteikarten – Rückseiten (PDF)</a></div></section>
 <section class="tab" id="sync"></section>
-<script src="app.js"></script></body></html>
+<script src="app.js?v=642406a9"></script></body></html>
