@@ -393,7 +393,7 @@ if(FB){if(Sync.code){Sync.pull(true);Sync.listen()}document.addEventListener('vi
    s+='<rect x="'+x+'" y="'+y+'" width="'+n.w+'" height="'+n.h+'" rx="10" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(n.d===3?1.2:1.6)+'"/>';
    const tx=x+PADX+(has&&n.side===-1?22:0);
    n.lines.forEach((l,i)=>{s+='<text x="'+tx+'" y="'+(y+PADY+LH[d]*(i+1)-5)+'" style="font:'+FONT[d]+'" fill="'+tc+'">'+escH(l)+'</text>'});
-   if(has){const cx=n.side===1?x+n.w-16:x+14;s+='<circle cx="'+cx+'" cy="'+(n.y+oy)+'" r="9" fill="#fff" stroke="#22303a" stroke-width="1.4"/><text x="'+cx+'" y="'+(n.y+oy+5)+'" text-anchor="middle" style="font:800 14px Nunito, sans-serif" fill="#22303a">'+(op?'−':'+')+'</text>'}
+   if(has){const cx=n.side===1?x+n.w-16:x+14;const cy=n.y+oy;s+='<circle cx="'+cx+'" cy="'+cy+'" r="9" fill="#fff" stroke="#22303a" stroke-width="1.4"/><line x1="'+(cx-4.5)+'" y1="'+cy+'" x2="'+(cx+4.5)+'" y2="'+cy+'" stroke="#22303a" stroke-width="2" stroke-linecap="round"/>'+(op?'':'<line x1="'+cx+'" y1="'+(cy-4.5)+'" x2="'+cx+'" y2="'+(cy+4.5)+'" stroke="#22303a" stroke-width="2" stroke-linecap="round"/>')}
    s+='</g>'});
   svg.innerHTML=s;
   if(keep&&before){const el=svg.querySelector('[data-id="'+keep.id+'"]');if(el){const r=el.getBoundingClientRect();wrap.scrollLeft+=r.left-before.x;wrap.scrollTop+=r.top-before.y}}
