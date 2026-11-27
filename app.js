@@ -310,24 +310,34 @@ const Sync={code:null,timer:null,busy:false,last:0,
  unpack(j){if(!j||j.app!=='chem8b'||typeof j.data!=='string')return null;try{return JSON.parse(j.data)}catch(e){return null}},
  async create(){for(let i=0;i<6;i++){const c=this.gen();const ex=await this.req('GET',c);if(ex===null){if(!S.ts)S.ts=Date.now(),writeLocal();await this.req('PUT',c,this.pack());this.code=c;this.last=Date.now();this.persist();return c}}throw new Error('Kein freier Code gefunden')},
  async push(){if(!this.code||!FB||this.busy)return;this.busy=true;try{await this.req('PUT',this.code,this.pack());this.last=Date.now();this.persist();ui.status('Synchronisiert um '+new Date(this.last).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}))}catch(e){ui.status('Offline – wird später synchronisiert',true)}finally{this.busy=false}},
+ listen(){if(!FB||!this.code||!window.EventSource)return;try{if(this.es)this.es.close();const es=new EventSource(this.url(this.code));this.es=es;
+  es.addEventListener('put',e=>{try{const m=JSON.parse(e.data);if(m&&m.path==='/'&&m.data){const rs=this.unpack(m.data);if(rs&&(rs.ts||0)>(S.ts||0))applyRemote(rs);else ui.status('Live verbunden')}else this.pull(true)}catch(x){}});
+  es.addEventListener('patch',()=>this.pull(true));es.addEventListener('cancel',()=>{es.close();this.es=null});}catch(e){}},
  async pull(reload){if(!this.code||!FB)return false;try{const j=await this.req('GET',this.code);if(j===null){ui.status('Dieser Code existiert nicht mehr – bitte neu verbinden.',true);return false}
-  const rs=this.unpack(j);if(rs&&(rs.ts||0)>(S.ts||0)){S=Object.assign(blank(),rs);writeLocal();this.last=Date.now();this.persist();if(reload)location.reload();return true}
+  const rs=this.unpack(j);if(rs&&(rs.ts||0)>(S.ts||0)){applyRemote(rs);return true}
   if(rs&&(rs.ts||0)<(S.ts||0))await this.push();else{this.last=Date.now();this.persist();ui.status('Alles synchron')}return true}catch(e){ui.status('Offline – Sync gerade nicht möglich',true);return false}}};
+let pending=null,lastAct=0;['pointerdown','keydown','input'].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now()},true));
+function busy(){const a=document.activeElement;if(a&&a.matches&&a.matches('input,textarea,select'))return true;const ans=$('#ans');if(ans&&ans.value.trim())return true;const fc=$('#fc');if(fc&&fc.classList.contains('flip')&&$('#cards.on'))return true;return Date.now()-lastAct<4000}
+function applyRemote(rs){pending=rs;tryApply()}
+function tryApply(){if(!pending)return;if(busy()){clearTimeout(tryApply.t);tryApply.t=setTimeout(tryApply,2500);return}
+ S=Object.assign(blank(),pending);pending=null;writeLocal();Sync.last=Date.now();Sync.persist();try{sessionStorage.setItem('chem8b-y',String(window.scrollY));sessionStorage.setItem('chem8b-toast','1')}catch(e){}location.reload()}
+(function(){try{const y=sessionStorage.getItem('chem8b-y');if(y!==null){sessionStorage.removeItem('chem8b-y');setTimeout(()=>window.scrollTo(0,+y),60)}
+ if(sessionStorage.getItem('chem8b-toast')){sessionStorage.removeItem('chem8b-toast');const t=document.createElement('div');t.className='toast';t.textContent='Neuer Stand von deinem anderen Gerät übernommen';document.body.appendChild(t);setTimeout(()=>t.classList.add('on'),30);setTimeout(()=>{t.classList.remove('on');setTimeout(()=>t.remove(),400)},3200)}}catch(e){}})();
 Sync.load();
 
 const ui={status(t,bad){const el=$('#syst');if(el){el.textContent=t;el.style.color=bad?'var(--red)':'var(--green)'}},
  render(){const el=$('#sync');if(!el)return;
   el.innerHTML='<h2 class="plain">Speicherstand</h2><p>Dein Fortschritt wird <b>automatisch auf diesem Gerät</b> gespeichert: Karteikarten mit Fehlern, Trainer-Ergebnisse und Fehler, Mini-Quizze, Lückentext'+($('#test')?' und deine Probetest-Punkte':'')+'.</p>'+
   '<div class="panel lab"><h4>Über mehrere Geräte synchronisieren</h4>'+(!FB?'<p><b>Der Sync wird gerade eingerichtet.</b> Bis dahin funktioniert die Notlösung weiter unten.</p>':Sync.code?
-   '<p>Dieses Gerät ist verbunden. Gib diesen Code auf deinem anderen Gerät ein:</p><div class="code">'+Sync.pretty(Sync.code)+'</div><div class="row"><button class="btn" type="button" id="cp">Code kopieren</button><button class="btn green" type="button" id="sn">Jetzt synchronisieren</button><button class="btn" type="button" id="dc">Gerät trennen</button></div><p class="status" id="syst">'+(Sync.last?'Zuletzt synchronisiert: '+new Date(Sync.last).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'')+'</p>':
+   '<p>Dieses Gerät ist verbunden und synchronisiert <b>automatisch in Echtzeit</b> – du musst nichts drücken. Code für dein anderes Gerät:</p><div class="code">'+Sync.pretty(Sync.code)+'</div><div class="row"><button class="btn" type="button" id="cp">Code kopieren</button><button class="btn green" type="button" id="sn">Jetzt synchronisieren</button><button class="btn" type="button" id="dc">Gerät trennen</button></div><p class="status" id="syst">'+(Sync.last?'Zuletzt synchronisiert: '+new Date(Sync.last).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'')+'</p>':
    '<p>Erstelle einen Code auf diesem Gerät – oder gib den Code ein, den du auf einem anderen Gerät bekommen hast.</p><div class="row"><button class="btn green" type="button" id="mk">Sync-Code erstellen</button></div><div class="row"><input class="inp" id="ci" placeholder="Code, z. B. K7P-M2X" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="9" style="flex:1 1 160px;font-size:20px;letter-spacing:2px"><button class="btn dark" type="button" id="cn">Verbinden</button></div><p class="small">Achtung: Beim Verbinden übernimmt dieses Gerät den Stand vom Code. Was hier vorher gespeichert war, wird ersetzt.</p><p class="status" id="syst"></p>')+
    '<p class="small">Gespeichert wird nur dein Lernfortschritt, keine Namen. Wer deinen Code kennt, kann den Stand sehen und ändern – gib ihn also nur auf deinen eigenen Geräten ein.</p></div>'+
   '<div class="panel"><h4>Notlösung ohne Sync <small>Speicherstand als Text kopieren und auf dem anderen Gerät einfügen.</small></h4><div class="row"><button class="btn" type="button" id="ex">Speicherstand als Text kopieren</button></div><textarea class="inp" id="tx" placeholder="Hier einen kopierten Speicherstand einfügen"></textarea><div class="row"><button class="btn" type="button" id="im">Eingefügten Stand laden</button></div><p class="status" id="txs"></p></div>'+
   '<div class="panel"><h4>Neu anfangen</h4><div class="row"><button class="btn" type="button" id="wipe">Fortschritt auf diesem Gerät löschen</button></div></div>';
   const st=(t,bad)=>ui.status(t,bad),copy=async(t,okMsg,fb)=>{try{await navigator.clipboard.writeText(t);(fb||st)(okMsg)}catch(e){const ta=$('#tx');ta.value=t;ta.select();(fb||st)('Markiert – jetzt manuell kopieren')}};
   if(FB&&Sync.code){$('#cp').onclick=()=>copy(Sync.pretty(Sync.code),'Code kopiert');$('#sn').onclick=async()=>{st('Synchronisiere …');await Sync.pull(true)};
-   const dc=$('#dc');dc.onclick=()=>{if(dc.dataset.sure){Sync.code=null;Sync.last=0;Sync.persist();ui.render()}else{dc.dataset.sure=1;dc.textContent='Wirklich trennen? (Fortschritt bleibt hier)';dc.classList.add('red')}}}
-  else if(FB){$('#mk').onclick=async()=>{st('Erstelle Code …');try{await Sync.create();ui.render();ui.status('Fertig! Gib den Code auf dem anderen Gerät ein.')}catch(e){st('Hat nicht geklappt ('+e.message+'). Prüf die Internetverbindung.',true)}};
+   const dc=$('#dc');dc.onclick=()=>{if(dc.dataset.sure){if(Sync.es){Sync.es.close();Sync.es=null}Sync.code=null;Sync.last=0;Sync.persist();ui.render()}else{dc.dataset.sure=1;dc.textContent='Wirklich trennen? (Fortschritt bleibt hier)';dc.classList.add('red')}}}
+  else if(FB){$('#mk').onclick=async()=>{st('Erstelle Code …');try{await Sync.create();Sync.listen();ui.render();ui.status('Fertig! Gib den Code auf dem anderen Gerät ein.')}catch(e){st('Hat nicht geklappt ('+e.message+'). Prüf die Internetverbindung.',true)}};
    const ci=$('#ci');ci.oninput=()=>{const c=ci.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);ci.value=c.length>3?c.slice(0,3)+'-'+c.slice(3):c};
    $('#cn').onclick=async()=>{const c=ci.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6){st('Der Code hat 6 Zeichen.',true);return}
     st('Verbinde …');try{const j=await Sync.req('GET',c);if(j===null){st('Diesen Code gibt es nicht. Vertippt?',true);return}const rs=Sync.unpack(j);if(!rs){st('Das ist kein Code dieser Lernseite.',true);return}
@@ -337,7 +347,7 @@ const ui={status(t,bad){const el=$('#syst');if(el){el.textContent=t;el.style.col
   $('#im').onclick=()=>{try{const t=$('#tx').value.trim().replace(/^CHEM8B:/,'');const o=JSON.parse(decodeURIComponent(escape(atob(t))));if(!o||typeof o!=='object'||!('tr' in o))throw 0;S=Object.assign(blank(),o);S.ts=Date.now();writeLocal();Sync.later();location.reload()}catch(e){txs('Das sieht nicht nach einem gültigen Speicherstand aus.')}};
   const w=$('#wipe');w.onclick=()=>{if(w.dataset.sure){S=blank();save();location.reload()}else{w.dataset.sure=1;w.textContent='Wirklich alles löschen?';w.classList.add('red')}}}};
 ui.render();
-if(FB){if(Sync.code)Sync.pull(true);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Sync.code)Sync.pull(true)});setInterval(()=>{if(Sync.code&&document.visibilityState==='visible'&&!document.activeElement.matches('input,textarea'))Sync.pull(true)},60000)}
+if(FB){if(Sync.code){Sync.pull(true);Sync.listen()}document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Sync.code){Sync.pull(true);if(!Sync.es||Sync.es.readyState===2)Sync.listen()}});setInterval(()=>{if(Sync.code&&document.visibilityState==='visible'&&(!Sync.es||Sync.es.readyState!==1))Sync.pull(true)},20000)}
 
 /* ================= Einklappen (Kapitel, Quizze, Baukästen) ================= */
 (function(){if(!S.fold)S.fold={};
@@ -345,8 +355,54 @@ if(FB){if(Sync.code)Sync.pull(true);document.addEventListener('visibilitychange'
  const all=on=>{$$('#sum details.chap').forEach(d=>{d.open=on})};
  const a=$('#fopen'),b=$('#fclose');if(a)a.onclick=()=>all(true);if(b)b.onclick=()=>all(false)})();
 
-/* Mindmap auf/zu */
-(function(){const o=$('#mmopen'),c=$('#mmclose');if(o)o.onclick=()=>$$('.mm details').forEach(d=>d.open=true);if(c)c.onclick=()=>$$('.mm details').forEach(d=>d.open=false)})();
+/* ================= Mindmap (links/rechts, aufklappbar) ================= */
+(function(){const dataEl=$('#mmdata'),svg=$('#mmsvg'),wrap=$('#mmwrap');if(!dataEl||!svg)return;
+ const NS='http://www.w3.org/2000/svg',root=JSON.parse(dataEl.textContent);
+ const COLS=[['#ffe3d6','#e2553f'],['#dcebff','#3d6fb6'],['#dff3e8','#2f9e73'],['#fff0c9','#d9a21b']];
+ let id=0;(function tag(n,d,col,side,path){n.id=id++;n.d=d;n.col=col;n.side=side;n.path=path;(n.c||[]).forEach((ch,i)=>tag(ch,d+1,d===0?COLS[i%4]:col,d===0?(i<Math.ceil(root.c.length/2)?1:-1):side,path+'.'+i))})(root,0,['#22303a','#22303a'],0,'m');
+ if(!S.fold)S.fold={};const isOpen=n=>n.d===0||!!S.fold['mm'+n.path];
+ const cv=document.createElement('canvas').getContext('2d');
+ const FONT=['700 17px Fraunces, Georgia, serif','700 15px Nunito, sans-serif','700 14px Nunito, sans-serif','600 13.5px Nunito, sans-serif'],LH=[22,20,19,18],MAXC=[40,30,30,34],PADX=12,PADY=8,GX=44,GY=10;
+ function wrapText(t,max){const w=t.split(' '),L=[];let cur='';w.forEach(x=>{if((cur+' '+x).trim().length>max&&cur){L.push(cur);cur=x}else cur=(cur+' '+x).trim()});if(cur)L.push(cur);return L}
+ function measure(n){const d=Math.min(n.d,3);cv.font=FONT[d];n.lines=wrapText(n.t,MAXC[d]);n.w=Math.ceil(Math.max(...n.lines.map(l=>cv.measureText(l).width)))+PADX*2+(n.c&&n.d>0?22:0);n.h=n.lines.length*LH[d]+PADY*2}
+ let scale=(wrap.clientWidth||innerWidth)<500?0.75:1;
+ function render(keep){
+  const vis=[];(function walk(n){measure(n);vis.push(n);if(isOpen(n)&&n.c)n.c.forEach(walk)})(root);
+  const colW={};vis.forEach(n=>{if(n.d){const k=n.side+':'+n.d;colW[k]=Math.max(colW[k]||0,n.w)}});
+  const sub=n=>{if(isOpen(n)&&n.c&&n.d>0){const s=n.c.reduce((a,c)=>a+sub(c),0)+GY*(n.c.length-1);n.sh=Math.max(n.h,s)}else n.sh=n.h;return n.sh};
+  const sides={1:root.c.filter(n=>n.side===1),'-1':root.c.filter(n=>n.side===-1)};
+  const colX=(side,d)=>{let x=root.w/2+GX;for(let k=1;k<d;k++)x+=(colW[side+':'+k]||0)+GX;return side===1?x:-x-(colW[side+':'+d]||0)};
+  let H=0;[1,-1].forEach(sd=>{const L=sides[sd];const t=L.reduce((a,n)=>a+sub(n),0)+GY*2*(L.length-1);H=Math.max(H,t)});
+  function place(n,top){n.y=top+n.sh/2;n.x=colX(n.side,n.d);if(isOpen(n)&&n.c&&n.d>0){let t=n.y-(n.c.reduce((a,c)=>a+c.sh,0)+GY*(n.c.length-1))/2;n.c.forEach(c=>{place(c,t);t+=c.sh+GY})}}
+  [1,-1].forEach(sd=>{const L=sides[sd];const tot=L.reduce((a,n)=>a+n.sh,0)+GY*2*(L.length-1);let t=-tot/2;L.forEach(n=>{place(n,t);t+=n.sh+GY*2})});
+  root.x=-root.w/2;root.y=0;
+  let minX=0,maxX=0;vis.forEach(n=>{minX=Math.min(minX,n.x);maxX=Math.max(maxX,n.x+n.w)});
+  const M=24,W=maxX-minX+M*2,Ht=Math.max(H,root.h)+M*2,ox=-minX+M,oy=Ht/2;
+  let before=null;if(keep){const el=svg.querySelector('[data-id="'+keep.id+'"]');if(el){const r=el.getBoundingClientRect();before={x:r.left,y:r.top}}}
+  svg.setAttribute('viewBox','0 0 '+W+' '+Ht);svg.setAttribute('width',W*scale);svg.setAttribute('height',Ht*scale);svg.style.marginTop=Math.max(0,(wrap.clientHeight-Ht*scale)/2)+'px';svg.style.marginLeft=Math.max(0,(wrap.clientWidth-W*scale)/2)+'px';
+  let s='';
+  vis.forEach(n=>{if(!n.d||!isOpen(n)||!n.c)return;});
+  (function links(n){if(!(isOpen(n)&&n.c))return;n.c.forEach(c=>{const x1=n.d===0?(c.side===1?n.x+n.w:n.x):(n.side===1?n.x+n.w:n.x),y1=n.y,x2=c.side===1?c.x:c.x+c.w,y2=c.y,mx=(x1+x2)/2;
+   s+='<path d="M'+(x1+ox)+','+(y1+oy)+' C'+(mx+ox)+','+(y1+oy)+' '+(mx+ox)+','+(y2+oy)+' '+(x2+ox)+','+(y2+oy)+'" fill="none" stroke="'+c.col[1]+'" stroke-width="'+(c.d===1?3:2)+'" opacity=".75"/>';links(c)})})(root);
+  vis.forEach(n=>{const d=Math.min(n.d,3),x=n.x+ox,y=n.y-n.h/2+oy,has=n.c&&n.d>0,op=isOpen(n);
+   const fill=n.d===0?'#22303a':n.d===1?n.col[0]:n.d===2?'#fff':'#fffdf8',tc=n.d===0?'#fbf7ef':'#22303a',stroke=n.d===3?n.col[1]:'#22303a';
+   s+='<g class="mmn'+(has?' mmc':'')+'" data-id="'+n.id+'"'+(has?' role="button" tabindex="0" aria-expanded="'+op+'"':'')+'>';
+   if(n.d<=1)s+='<rect x="'+(x+3)+'" y="'+(y+3)+'" width="'+n.w+'" height="'+n.h+'" rx="10" fill="#22303a"/>';
+   s+='<rect x="'+x+'" y="'+y+'" width="'+n.w+'" height="'+n.h+'" rx="10" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(n.d===3?1.2:1.6)+'"/>';
+   const tx=x+PADX+(has&&n.side===-1?22:0);
+   n.lines.forEach((l,i)=>{s+='<text x="'+tx+'" y="'+(y+PADY+LH[d]*(i+1)-5)+'" style="font:'+FONT[d]+'" fill="'+tc+'">'+escH(l)+'</text>'});
+   if(has){const cx=n.side===1?x+n.w-16:x+14;s+='<circle cx="'+cx+'" cy="'+(n.y+oy)+'" r="9" fill="#fff" stroke="#22303a" stroke-width="1.4"/><text x="'+cx+'" y="'+(n.y+oy+5)+'" text-anchor="middle" style="font:800 14px Nunito, sans-serif" fill="#22303a">'+(op?'−':'+')+'</text>'}
+   s+='</g>'});
+  svg.innerHTML=s;
+  if(keep&&before){const el=svg.querySelector('[data-id="'+keep.id+'"]');if(el){const r=el.getBoundingClientRect();wrap.scrollLeft+=r.left-before.x;wrap.scrollTop+=r.top-before.y}}
+  $$('.mmc',svg).forEach(g=>{const n=vis.find(v=>v.id==g.dataset.id);const tog=()=>{S.fold['mm'+n.path]=!isOpen(n);save();render(n)};g.addEventListener('click',tog);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog()}})});
+  svg._center=()=>{wrap.scrollLeft=(ox*scale)+parseFloat(svg.style.marginLeft||0)-wrap.clientWidth/2;wrap.scrollTop=(oy*scale)+parseFloat(svg.style.marginTop||0)-wrap.clientHeight/2}}
+ const all=(on)=>{(function w(n){if(n.d>0&&n.c)S.fold['mm'+n.path]=on;(n.c||[]).forEach(w)})(root);save();render();svg._center()};
+ $('#mmopen').onclick=()=>all(true);$('#mmclose').onclick=()=>all(false);
+ $('#mmin').onclick=()=>{scale=Math.min(2,scale*1.2);render();svg._center()};$('#mmout').onclick=()=>{scale=Math.max(.4,scale/1.2);render();svg._center()};
+ $('#mmcenter').onclick=()=>svg._center();
+ let first=true;const show=()=>{render();if(first){first=false;svg._center()}};
+ (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>{show();$$('nav button[data-t=mind]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{render();svg._center()},30)))})})();
 
 /* ================= Podcast: lange Folge, sobald hochgeladen ================= */
 (function(){$$('[data-ep]').forEach(box=>{const src=box.dataset.ep;fetch(src,{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok){box.innerHTML='<audio controls preload="metadata" style="width:100%"><source src="'+src+'" type="audio/mp4">Dein Browser kann die Datei nicht abspielen – <a href="'+src+'">herunterladen</a>.</audio>'}}).catch(()=>{})})})();

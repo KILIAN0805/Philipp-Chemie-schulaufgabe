@@ -260,3 +260,12 @@ details.fold>.panel>h4{display:none}
 .mm ul{margin:6px 0 4px;padding-left:18px}
 .mm li{margin:4px 0}
 img.mm{display:block;max-width:100%;height:auto}
+
+/* Mindmap (links/rechts) */
+.mmwrap{height:min(72vh,640px);overflow:auto;border:1.5px solid var(--ink);border-radius:14px;background:var(--card) radial-gradient(circle,#e7dfcf 1px,transparent 1.4px) 0 0/22px 22px;margin:10px 0 18px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#mmsvg{display:block;max-width:none}
+#mmsvg .mmc{cursor:pointer}
+#mmsvg .mmc:hover rect:last-of-type{filter:brightness(.97)}
+#mmsvg text{-webkit-user-select:none;user-select:none}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;font-weight:700;font-size:14.5px;box-shadow:3px 3px 0 var(--green);transition:all .3s;z-index:50;max-width:calc(100% - 28px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
