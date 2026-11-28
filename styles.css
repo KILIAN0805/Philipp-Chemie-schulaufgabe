@@ -320,3 +320,6 @@ body.away .prot,body.away .prot.show{filter:blur(8px)}
 @media print{#test,#loes,.prot{display:none!important}}
 body.noprot .prot,body.noprot.away .prot{filter:none!important;cursor:auto}
 .tester{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;padding:8px 10px;border:1.5px dashed var(--blue);border-radius:10px;background:#f2f7ff;font-size:14px}
+body.tlock nav button:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.tbar.shake{animation:shk .4s}
+@keyframes shk{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
