@@ -282,3 +282,32 @@ details.fold>.panel>p:first-child{margin-top:0}
 .gcanvas{position:relative;margin:12px auto;width:fit-content;max-width:100%}
 .gcanvas canvas{display:block;border:1.5px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);touch-action:none;-webkit-user-select:none;user-select:none}
 .gover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(251,247,239,.75);border-radius:14px;padding:12px}
+
+/* Interaktiver Probetest */
+.tbar{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--card);border:1.5px solid var(--ink);border-radius:12px;padding:10px 14px;margin:12px 0;box-shadow:3px 3px 0 var(--green)}
+.tbar.run{box-shadow:3px 3px 0 var(--blue)}
+.tbar.warn{box-shadow:3px 3px 0 var(--red);background:#fff4f1}
+.tbar .clock{font:700 22px var(--serif);font-variant-numeric:tabular-nums}
+.tans{margin:12px 0 4px;padding:12px 14px;border:1.5px dashed var(--ink);border-radius:12px;background:#fff}
+.tans.off{opacity:.55}
+.tans-h{font-weight:800;margin-bottom:6px;color:var(--soft)}
+.ti{padding:8px 0;border-bottom:1px dashed var(--line)}
+.ti:last-child{border-bottom:0}
+.ti .tl{display:block;font-weight:700;margin-bottom:4px}
+.ti select{width:100%}
+.ti textarea{min-height:76px;font-family:var(--sans);font-size:15.5px}
+.ti .btn.tc{min-width:120px}
+.n3{display:inline-flex;align-items:center;gap:6px;font-weight:800}
+.n3 .inp{width:76px}
+.ti.ok{border-left:4px solid var(--green);padding-left:10px}
+.ti.no{border-left:4px solid var(--red);padding-left:10px}
+.ti.part{border-left:4px solid var(--yellow);padding-left:10px}
+.tr{font-size:14.5px;margin-top:4px}
+.tr .okc{color:var(--green)}.tr .noc{color:var(--red)}
+.tr .tp{color:var(--soft);font-weight:800;white-space:nowrap}
+.crit{display:flex;gap:8px;align-items:flex-start;margin:4px 0;cursor:pointer}
+.crit input{margin-top:4px;width:18px;height:18px;accent-color:var(--green);flex:none}
+.tans input:disabled,.tans select:disabled,.tans textarea:disabled{background:#f6f2e8;color:var(--ink);opacity:1}
+#test .head,#test .lines,#test .aufg>p.small:first-child{display:none}
+#test td.blank:empty{color:transparent}
+.crit b{white-space:nowrap;font-weight:700;color:var(--soft)}

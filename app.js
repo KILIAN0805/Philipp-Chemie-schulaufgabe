@@ -1,5 +1,5 @@
 const FIREBASE_URL="https://chemie-sync-b1a5f-default-rtdb.europe-west1.firebasedatabase.app";
-const BETAV="2b80083b";
+const BETAV="51effa18";
 const F=[["Aluminium (III) + Sauerstoff (II)","Al2O3"],["Kohlenstoff (IV) + Sauerstoff (II)","CO2"],["Magnesium (II) + Chlor (I)","MgCl2"],["Stickstoff (III) + Wasserstoff (I)","NH3"],["Phosphor (III) + Chlor (I)","PCl3"],["Schwefel (II) + Sauerstoff (II)","SO"],["Bor (III) + Chlor (I)","BCl3"],["Aluminium (III) + Schwefel (II)","Al2S3"],["Calcium (II) + Sauerstoff (II)","CaO"],["Kohlenstoff (IV) + Chlor (I)","CCl4"],["Phosphor (III) + Sauerstoff (II)","P2O3"],["Silicium (IV) + Fluor (I)","SiF4"],["Kohlenstoff (IV) + Schwefel (II)","CS2"],["Kalium (I) + Sauerstoff (II)","K2O"],
 ["Natrium (I) + Chlor (I)","NaCl"],["Kalium (I) + Chlor (I)","KCl"],["Calcium (II) + Chlor (I)","CaCl2"],["Magnesium (II) + Sauerstoff (II)","MgO"],["Aluminium (III) + Chlor (I)","AlCl3"],["Aluminium (III) + Fluor (I)","AlF3"],["Natrium (I) + Sauerstoff (II)","Na2O"],["Lithium (I) + Sauerstoff (II)","Li2O"],["Wasserstoff (I) + Sauerstoff (II)","H2O"],["Wasserstoff (I) + Schwefel (II)","H2S"],["Wasserstoff (I) + Chlor (I)","HCl"],["Kohlenstoff (IV) + Wasserstoff (I)","CH4"],["Silicium (IV) + Sauerstoff (II)","SiO2"],["Stickstoff (III) + Chlor (I)","NCl3"],["Phosphor (III) + Wasserstoff (I)","PH3"],["Magnesium (II) + Stickstoff (III)","Mg3N2"],["Calcium (II) + Stickstoff (III)","Ca3N2"],["Aluminium (III) + Stickstoff (III)","AlN"],["Barium (II) + Chlor (I)","BaCl2"],["Calcium (II) + Schwefel (II)","CaS"],["Natrium (I) + Schwefel (II)","Na2S"],["Bor (III) + Sauerstoff (II)","B2O3"],["Silicium (IV) + Wasserstoff (I)","SiH4"],["Magnesium (II) + Fluor (I)","MgF2"],["Eisen (Nebengruppe, II) + Sauerstoff (II)","FeO"],["Kupfer (Nebengruppe, II) + Chlor (I)","CuCl2"],["Zink (Nebengruppe, II) + Schwefel (II)","ZnS"],["Eisen (III) + Sauerstoff (II)","Fe2O3"],["Lithium (I) + Stickstoff (III)","Li3N"],["Kohlenstoff (IV) + Fluor (I)","CF4"],["Silicium (IV) + Kohlenstoff (IV)","SiC"],["Phosphor (V) + Sauerstoff (II)","P2O5"]];
 const N=[["N₂O₅","Distickstoffpentaoxid"],["CO₂","Kohlenstoffdioxid"],["CO","Kohlenstoffmonooxid"],["SiC","Siliciummonocarbid"],["H₂S","Diwasserstoffmonosulfid"],["NH₃","Stickstofftrihydrid"],["PCl₅","Phosphorpentachlorid"],["H₂O₂","Diwasserstoffdioxid"],["SO₃","Schwefeltrioxid"],["CCl₄","Kohlenstofftetrachlorid"],["I₂O₅","Diiodpentaoxid"],["HBr","Wasserstoffmonobromid"],["N₂O₄","Distickstofftetraoxid"],["CS₂","Kohlenstoffdisulfid"],["P₂O₃","Diphosphortrioxid"],
@@ -512,21 +512,75 @@ if(FB){if(Sync.code){Sync.pull(true);Sync.listen()}document.addEventListener('vi
 /* ================= Podcast: lange Folge, sobald hochgeladen ================= */
 (function(){$$('[data-ep]').forEach(box=>{const src=box.dataset.ep;fetch(src,{method:'HEAD',cache:'no-store'}).then(r=>{if(r.ok){box.innerHTML='<audio controls preload="metadata" style="width:100%"><source src="'+src+'" type="audio/mp4">Dein Browser kann die Datei nicht abspielen – <a href="'+src+'">herunterladen</a>.</audio>'}}).catch(()=>{})})})();
 
-/* Probetest: Lösung + Punkte-Auswertung (gespeichert und synchronisiert) */
-function initTest(){const T=$('#test');if(!T||T.dataset.init)return;T.dataset.init=1;(function(){const box=$('#tscore');
- const A=$$('.aufg',T).map(a=>{const h=a.querySelector('h4');const m=(h.textContent.match(/\/\s*(\d+)\s*P/)||[])[1];return{t:h.firstChild.textContent.trim(),max:+m||0}});
- const MAX=A.reduce((x,a)=>x+a.max,0);const note=p=>p>=46?1:p>=38?2:p>=30?3:p>=22?4:p>=11?5:6;
- function render(){const c=S.test.cur||{};const sum=A.reduce((x,a,i)=>x+(+c[i]||0),0);
-  box.innerHTML='<h4>Deine Punkte eintragen <small>Nach dem Korrigieren mit der Lösung: Punkte pro Aufgabe eintragen. Wird gespeichert und synchronisiert.</small></h4><div class="tw"><table><tr><th>Aufgabe</th><th>Punkte</th></tr>'+A.map((a,i)=>'<tr><td>'+a.t+'</td><td><input class="inp" style="width:72px;margin-right:6px" type="number" inputmode="decimal" min="0" max="'+a.max+'" step="0.5" data-i="'+i+'" value="'+(c[i]??'')+'"> / '+a.max+'</td></tr>').join('')+'</table></div>'+
-  '<p class="big" style="font-size:24px">'+sum+' / '+MAX+' Punkte · Note '+note(sum)+'</p><p class="small">Notenschlüssel ist eine Orientierung (1 ab 46, 2 ab 38, 3 ab 30, 4 ab 22, 5 ab 11).</p><div class="row"><button class="btn green" type="button" id="tsave">Versuch speichern</button><button class="btn" type="button" id="tclr">Eingaben leeren</button></div>'+
-  (S.test.runs.length?'<h4 style="margin-top:14px">Bisherige Versuche</h4><ul class="mlist">'+S.test.runs.slice().reverse().map(r=>'<li><span class="grow">'+new Date(r.t).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})+' · '+r.p+' / '+MAX+' Punkte</span><b>Note '+r.n+'</b></li>').join('')+'</ul>':'');
-  $$('input[data-i]',box).forEach(inp=>inp.oninput=()=>{let v=inp.value===''?'':Math.max(0,Math.min(A[+inp.dataset.i].max,+inp.value));S.test.cur=Object.assign({},S.test.cur,{[inp.dataset.i]:v});save();const s2=A.reduce((x,a,i)=>x+(+S.test.cur[i]||0),0);box.querySelector('.big').textContent=s2+' / '+MAX+' Punkte · Note '+note(s2)});
-  $('#tsave').onclick=()=>{const p=A.reduce((x,a,i)=>x+(+(S.test.cur||{})[i]||0),0);S.test.runs.push({t:Date.now(),p,n:note(p)});S.test.cur={};save();render()};
-  $('#tclr').onclick=()=>{S.test.cur={};save();render()}}
- render()})();
-/* Probetest-Lösung */
-const SL=$('#showl');if(SL)SL.onclick=()=>{const l=$('#loes'),s=l.style.display!=='block';l.style.display=s?'block':'none';SL.textContent=s?'Lösung verstecken':'Lösung anzeigen'};
-if(!solOn()){const l=$('#loes'),sl=$('#showl');if(l)l.style.display='none';if(sl)sl.parentElement.style.display='none';const hint=document.createElement('p');hint.className='box';hint.textContent='Lösungen sind in den Einstellungen ausgeschaltet.';if(sl)sl.parentElement.after(hint)}}
+/* ================= Probetest: interaktiv (Uhr, Antworten, automatische Auswertung) ================= */
+function initTest(){const T=$('#test');if(!T||T.dataset.init)return;T.dataset.init=1;
+ const specEl=$('#tspec',T);if(!specEl)return;const SPEC=JSON.parse(specEl.textContent);
+ const DUR=45*60*1000,AUFG=$$('.aufg',T);
+ if(!S.test)S.test={cur:{},runs:[]};if(!S.test.ia)S.test.ia={start:null,ans:{},done:false,adj:{}};const IA=()=>S.test.ia;
+ const note=p=>p>=46?1:p>=38?2:p>=30?3:p>=22?4:p>=11?5:6;
+ const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+ const r05=x=>Math.round(x*2)/2,fmtP=x=>String(Math.round(x*100)/100).replace('.',',');
+ const has=(txt,list)=>list.some(k=>norm(txt).includes(k));
+ // Antwortfelder unter jede Aufgabe
+ SPEC.forEach((items,ai)=>{const box=document.createElement('div');box.className='tans';box.dataset.a=ai;
+  box.innerHTML='<div class="tans-h">Deine Antworten</div>'+items.map(it=>{const id='ta-'+it.id,l='<label class="tl" for="'+id+'">'+it.l+'</label>';
+   if(it.t==='choice')return '<div class="ti" data-i="'+it.id+'"><span class="tl">'+it.l+'</span><span class="row" style="margin:4px 0 0">'+it.o.map((o,k)=>'<button type="button" class="btn tc" data-v="'+k+'">'+o+'</button>').join('')+'</span><div class="tr"></div></div>';
+   if(it.t==='select')return '<div class="ti" data-i="'+it.id+'">'+l+'<select id="'+id+'"><option value="">– bitte wählen –</option>'+it.o.map((o,k)=>'<option value="'+k+'">'+o+'</option>').join('')+'</select><div class="tr"></div></div>';
+   if(it.t==='num3')return '<div class="ti" data-i="'+it.id+'"><span class="tl">'+it.l+'</span><span class="row" style="margin:4px 0 0">'+['p⁺','e⁻','n'].map((x,k)=>'<label class="n3">'+x+' <input class="inp" type="number" inputmode="numeric" min="0" max="300" data-k="'+k+'" aria-label="'+x+'"></label>').join('')+'</span><div class="tr"></div></div>';
+   if(it.t==='free')return '<div class="ti" data-i="'+it.id+'">'+l+'<textarea class="inp" id="'+id+'" rows="3"></textarea><div class="tr"></div></div>';
+   return '<div class="ti" data-i="'+it.id+'">'+l+'<input class="inp" id="'+id+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"'+(it.t==='formula'?' placeholder="z. B. Al2O3"':'')+'><div class="tr"></div></div>'}).join('');
+  AUFG[ai].appendChild(box)});
+ const bar=document.createElement('div');bar.className='tbar';T.insertBefore(bar,AUFG[0]);
+ const res=document.createElement('div');res.id='tres';$('#showl').parentElement.before(res);
+ const loesRow=$('#showl').parentElement;loesRow.style.display='none';$('#loes').style.display='none';
+ // Antworten lesen/schreiben
+ function fill(){const a=IA().ans;SPEC.flat().forEach(it=>{const el=$('[data-i="'+it.id+'"]',T),v=a[it.id];
+  if(it.t==='choice')$$('.tc',el).forEach(b=>b.classList.toggle('dark',String(v)===b.dataset.v));
+  else if(it.t==='num3')$$('input',el).forEach(i=>i.value=(v&&v[+i.dataset.k]!=null)?v[+i.dataset.k]:'');
+  else{const f=$('#ta-'+it.id);if(f)f.value=v==null?'':v}})}
+ let tSave=0;const put=(id,v)=>{IA().ans[id]=v;clearTimeout(tSave);tSave=setTimeout(save,700)};
+ SPEC.flat().forEach(it=>{const el=$('[data-i="'+it.id+'"]',T);
+  if(it.t==='choice')$$('.tc',el).forEach(b=>b.onclick=()=>{if(locked())return;put(it.id,+b.dataset.v);save();fill()});
+  else if(it.t==='num3')$$('input',el).forEach(i=>i.oninput=()=>{const v=(IA().ans[it.id]||['','','']).slice();v[+i.dataset.k]=i.value;put(it.id,v)});
+  else{const f=$('#ta-'+it.id);f.addEventListener(it.t==='select'?'change':'input',()=>put(it.id,f.value))}});
+ const locked=()=>!IA().start||IA().done;
+ function lockUI(){const l=locked();$$('.tans input,.tans select,.tans textarea,.tans .tc',T).forEach(e=>e.disabled=l);$$('.tans',T).forEach(b=>b.classList.toggle('off',!IA().start))}
+ // Bewertung
+ function grade(it,v){const s=v==null?'':v;
+  if(it.t==='choice'||it.t==='select'){const ok=s!==''&&+s===it.a;return[ok?it.p:0,it.o[it.a]]}
+  if(it.t==='text'){const ok=it.acc.includes(norm(s));return[ok?it.p:0,it.s]}
+  if(it.t==='kw'){const ok=String(s).trim()&&it.g.every(g=>has(s,g));return[ok?it.p:0,it.s]}
+  if(it.t==='formula'){const ok=unsub(s)===it.a;return[ok?it.p:0,sub(it.a)]}
+  if(it.t==='num3'){const n=(s||[]).map(x=>x===''?NaN:+x);const ok=it.a.every((x,k)=>n[k]===x);return[ok?it.p:0,it.a[0]+' p⁺, '+it.a[1]+' e⁻, '+it.a[2]+' n']}
+  if(it.t==='multi'){const c=it.g.filter(g=>has(s,g)).length;return[c>=it.need?it.p:0,it.s]}
+  if(it.t==='set'){const f=(String(s).match(/[A-Z][a-z]?\s*[0-9₀-₉]+/g)||[]).map(x=>unsub(x));const c=new Set(f.filter(x=>it.items.includes(x))).size;return[c>=it.need?it.p:0,it.s]}
+  if(it.t==='free'){const adj=(IA().adj||{})[it.id];const marks=it.c.map((c,k)=>adj&&adj[k]!=null?!!adj[k]:(String(s).trim()?has(s,c[1]):false));return[marks.filter(Boolean).length,it.c.map(c=>c[0]).join(' · '),marks]}
+  return[0,'']}
+ const maxOf=it=>it.t==='free'?it.c.length:it.p;
+ function evaluate(){const a=IA().ans;let tot=0;const per=SPEC.map(items=>{let p=0,m=0;items.forEach(it=>{p+=grade(it,a[it.id])[0];m+=maxOf(it)});tot+=p;return[p,m]});return{tot:r05(tot),per}}
+ function showResults(){const sol=solOn(),a=IA().ans,{tot,per}=evaluate();
+  SPEC.forEach((items,ai)=>{items.forEach(it=>{const el=$('[data-i="'+it.id+'"]',T),tr=$('.tr',el),[p,s,marks]=grade(it,a[it.id]);el.classList.remove('ok','no','part');
+   if(!sol){tr.innerHTML='';return}
+   const full=p>=maxOf(it)-1e-9;el.classList.add(full?'ok':p>0?'part':'no');
+   if(it.t==='free'){tr.innerHTML='<div class="small">Prüf selbst, was in deiner Antwort steckt (vorgeschlagen anhand von Fachbegriffen):</div>'+it.c.map((c,k)=>'<label class="crit"><input type="checkbox" data-f="'+it.id+'" data-k="'+k+'"'+(marks[k]?' checked':'')+'> '+c[0]+' <b>1 P</b></label>').join('')+'<div class="tp">'+fmtP(p)+' / '+maxOf(it)+' P</div>'}
+   else tr.innerHTML=(full?'<b class="okc">✔ richtig</b>':'<b class="noc">✘ '+(p>0?'teilweise':'falsch')+'</b> · Richtig: <b>'+s+'</b>')+' <span class="tp">'+fmtP(p)+' / '+fmtP(it.p)+' P</span>'});
+   const sc=$('.tans-h',$('.tans[data-a="'+ai+'"]',T));sc.innerHTML=sol?'Aufgabe '+(ai+1)+': <b>'+fmtP(r05(per[ai][0]))+' / '+per[ai][1]+' P</b>':'Deine Antworten'});
+  $$('input[data-f]',T).forEach(cb=>cb.onchange=()=>{const A=IA();A.adj=A.adj||{};const o=A.adj[cb.dataset.f]||(A.adj[cb.dataset.f]={});o[cb.dataset.k]=cb.checked;save();showResults()});
+  res.innerHTML=sol?'<div class="panel lab"><h4>Ergebnis</h4><div class="big">'+fmtP(tot)+' / 53 Punkte · Note '+note(tot)+'</div><p class="small">Automatisch ausgewertet. Bei Erklär-Aufgaben kannst du die Häkchen anpassen – die Punkte rechnen sich sofort neu. Notenschlüssel als Orientierung: 1 ab 46, 2 ab 38, 3 ab 30, 4 ab 22, 5 ab 11.</p><div class="row"><button class="btn green" type="button" id="tsv">Ergebnis speichern</button><button class="btn" type="button" id="tnew">Neuer Versuch</button></div>'+runsHtml()+'</div>':'<div class="panel"><h4>Abgegeben</h4><p>Deine Antworten sind gespeichert. Die Auswertung ist in den Einstellungen ausgeschaltet.</p><div class="row"><button class="btn" type="button" id="tnew">Neuer Versuch</button></div></div>';
+  const sv=$('#tsv');if(sv)sv.onclick=()=>{const r=evaluate();S.test.runs.push({t:Date.now(),p:r.tot,n:note(r.tot)});save();sv.disabled=true;sv.textContent='Gespeichert';showResults()};
+  $('#tnew').onclick=()=>{const b=$('#tnew');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Antworten wirklich löschen?';b.classList.add('red');return}S.test.ia={start:null,ans:{},done:false,adj:{}};save();fill();render()};
+  loesRow.style.display=sol?'':'none'}
+ const runsHtml=()=>S.test.runs.length?'<h4 style="margin-top:12px">Bisherige Versuche</h4><ul class="mlist">'+S.test.runs.slice().reverse().map(r=>'<li><span class="grow">'+new Date(r.t).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})+' · '+fmtP(r.p)+' / 53 Punkte</span><b>Note '+r.n+'</b></li>').join('')+'</ul>':'';
+ function submit(){const A=IA();if(A.done)return;A.done=true;A.end=Date.now();save();render()}
+ let tick=0;
+ function render(){const A=IA();clearInterval(tick);lockUI();
+  if(!A.start){bar.className='tbar';bar.innerHTML='<div><b>Bereit?</b> Du hast 45 Minuten. Die Uhr läuft auf allen deinen Geräten weiter.</div><button class="btn green" type="button" id="tgo">Test starten</button>';$('#tgo').onclick=()=>{IA().start=Date.now();IA().done=false;save();render()};res.innerHTML=S.test.runs.length&&solOn()?'<div class="panel">'+runsHtml()+'</div>':'';$$('.tr',T).forEach(e=>e.innerHTML='');$$('.ti',T).forEach(e=>e.classList.remove('ok','no','part'));loesRow.style.display='none';$('#loes').style.display='none';return}
+  if(!A.done){const upd=()=>{const left=A.start+DUR-Date.now();if(left<=0){submit();return}bar.className='tbar run'+(left<5*60000?' warn':'');bar.innerHTML='<div>Restzeit <b class="clock">'+fmt(left)+'</b></div><button class="btn red" type="button" id="tsub">Abgeben</button>';$('#tsub').onclick=()=>{const b=$('#tsub');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Wirklich abgeben?';return}submit()}};
+   upd();tick=setInterval(()=>{const c=$('.clock',bar);const left=A.start+DUR-Date.now();if(left<=0){submit();return}if(c)c.textContent=fmt(left);bar.classList.toggle('warn',left<5*60000)},1000);res.innerHTML='';$$('.tr',T).forEach(e=>e.innerHTML='');return}
+  const used=Math.min(DUR,(A.end||Date.now())-A.start);bar.className='tbar';bar.innerHTML='<div>Abgegeben nach <b>'+fmt(used)+'</b> Minuten.</div>';showResults()}
+ fill();render();T._render=render;
+ const SL=$('#showl');if(SL)SL.onclick=()=>{const l=$('#loes'),s=l.style.display!=='block';l.style.display=s?'block':'none';SL.textContent=s?'Musterlösung verstecken':'Musterlösung anzeigen'};
+}
 initTest();
 /* ================= Tester-Zugang (nur für freigeschaltete Sync-Codes, verschlüsselt) ================= */
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
@@ -555,7 +609,7 @@ function betaPanel(){const el=$('#sync');if(!el||!BETA)return;const st=Object.as
  if(!S.settings)S.settings={test:true,sol:true};
  const orig=ui.render.bind(ui);ui.render=function(){orig();betaPanel()};ui.render();
  if(S.settings.test!==false)injectTest(p);else{const t=$('#test'),nb=$('nav button[data-t=test]');if(t)t.remove();if(nb)nb.remove();if(location.hash==='#test')showTab('sum')}
- if(!solOn()&&$('#test')){const l=$('#loes'),sl=$('#showl');if(l)l.style.display='none';if(sl&&sl.parentElement.style.display!=='none'){sl.parentElement.style.display='none';const h=document.createElement('p');h.className='box';h.textContent='Lösungen sind in den Einstellungen ausgeschaltet.';sl.parentElement.after(h)}$$('#test a[href*="Probetest"]').forEach(a=>a.style.display='none')}
+ if($('#test')&&$('#test')._render)$('#test')._render();
  if(!solOn()){$$('.quiz').forEach(renderQuiz);const so=$('[data-w=sort]');if(so&&so._r)so._r()}})();
 
 })();
