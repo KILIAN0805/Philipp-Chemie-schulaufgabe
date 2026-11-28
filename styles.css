@@ -329,3 +329,10 @@ body.tlock nav button:disabled{opacity:.35;cursor:not-allowed;transform:none}
 .bigclock.warn{color:var(--red)}
 #tbig:fullscreen .bigclock{font-size:min(32vw,48vh)}
 #test p[style*="text-align:right"]{display:none}
+/* Uhr: feste Ziffernbreite, Doppelpunkt bleibt stehen */
+.clock,.bigclock{display:inline-flex;align-items:baseline;justify-content:center;white-space:nowrap}
+.bigclock{display:flex}
+.clock .dg,.bigclock .dg{display:inline-block;width:.64em;text-align:center}
+.clock .cm,.bigclock .cm{display:inline-flex;justify-content:flex-end;min-width:1.28em}
+.clock .cs,.bigclock .cs{display:inline-flex;min-width:1.28em}
+.clock .cc,.bigclock .cc{display:inline-block;width:.32em;text-align:center;position:relative;top:-.06em}
