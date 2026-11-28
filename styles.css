@@ -323,3 +323,9 @@ body.noprot .prot,body.noprot.away .prot{filter:none!important;cursor:auto}
 body.tlock nav button:disabled{opacity:.35;cursor:not-allowed;transform:none}
 .tbar.shake{animation:shk .4s}
 @keyframes shk{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#tbig{text-align:center;background:var(--card);border:1.5px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:24px 14px;margin:16px 0}
+#tbig:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0;box-shadow:none;background:var(--paper)}
+.bigclock{font:700 clamp(64px,24vw,220px)/1 var(--serif);font-variant-numeric:tabular-nums;letter-spacing:-2px;margin:6px 0}
+.bigclock.warn{color:var(--red)}
+#tbig:fullscreen .bigclock{font-size:min(32vw,48vh)}
+#test p[style*="text-align:right"]{display:none}
