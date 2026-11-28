@@ -318,3 +318,5 @@ details.fold>.panel>p:first-child{margin-top:0}
 .prot.show{filter:none}
 body.away .prot,body.away .prot.show{filter:blur(8px)}
 @media print{#test,#loes,.prot{display:none!important}}
+body.noprot .prot,body.noprot.away .prot{filter:none!important;cursor:auto}
+.tester{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;padding:8px 10px;border:1.5px dashed var(--blue);border-radius:10px;background:#f2f7ff;font-size:14px}
